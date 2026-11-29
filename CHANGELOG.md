@@ -2,8 +2,39 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.2**(当前,`2.2.7`)
-> 与 **26.1.2**(`2.2.7`),所以这一线也有了"逐 MC 版本的版本号"。
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.2.14`)、
+> **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.2.14+mc26.3 — 支持 Minecraft 26.3(OptiFine K3 pre1),提示框改成中性标题并加一个"回主菜单"按钮
+
+**一句话:** 这一线第一次扩到第三个 MC 版本 —— **26.3** 的预览构建 `K3 pre1` 一出现,同一套移植就把它顶起来了:
+干净实例里补丁了 **579 个类**,启动到标题界面、再进一个存档都正常。**26.2 与 26.1.2 冻结在 `2.2.13`,不随本版重建。**
+
+### 26.3 上补丁器实际做的调整(取自真机日志)
+
+- `post_effect/` **保持 OptiFine 原样**:26.3 的光环链在这一层解析(`Leaving OptiFine's post_effect/ files alone on 26.3`);
+- `CuboidItemModelWrapper.update(…LModelRenderProperties;)V` —— 还原原版那个重载(给 mixin 留注入点),并**丢弃** OptiFine 自己那个已经没有调用方的私有重载;
+- `GameRenderer.renderLevel()V` 的局部变量**重排到游戏自己声明的槽位**(OptiFine 22 个表项里 16 个是游戏自己的,游戏 18 个);
+- `BlockFeatureRenderer` **没有字节**就留给游戏(`No bytes for the extra class …`);
+- `GuiRenderer$Draw` 没有任何已加载模组的 mixin 接口指向它,保持 OptiFine 编译出来的样子。
+
+### 提示框(与 2.2.13 的行为差异)
+
+- **中性标题**:能力提示(例如"这个 OptiFine 构建不能加载光影")不再显示成红色的 `There was an error loading OptiFabric!`,而是黄色的 `OptiFabric: this OptiFine build cannot load shaders`;
+- **第三个按钮 `Continue to main menu`**:以前那个对话框只有两个"复制到剪贴板"的按钮,离开只能按 Esc;现在直接回主菜单;
+- `OptifabricError` 新增 `notice` 标记(`setNotice` / `isNotice`),真正的错误仍走红色标题与 `Copy issues link`;
+- 每次启动只显示一次(`shown` 守卫),否则点 Continue 回到标题界面后会把同一个对话框再弹一遍、形成循环。
+
+### 26.3 上的既有限制(不是本模组的回归)
+
+- **光影不可用**:OptiFine 自己的 changelog 写着 `not working: shaders`;
+- **开抗锯齿或各向异性过滤任一,整屏高频闪烁**;两项都关(AA 0 / AF 1)可正常游玩。实测矩阵与归因见 `README.md` 的已知问题小节;两项都是 OptiFine 自己的纹理路径,本模组没有改它。
+
+### 验证
+
+- 干净实例(Fabric Loader 0.19.5 + Java 25 + 只有本模组与 OptiFine `K3 pre1`):标题界面 `Sound engine started`、12 个 atlas 创建、进存档 6 分 39 秒无崩溃、`crash-reports` 为 0;
+- 单测 11 个全过(`ClassCacheTest` 6 + `ZipUtilsTest` 5);
+- 离线校验与文档门禁在 CI 里照旧。
 
 ## 2.2.13+mc26.2 / 2.2.13+mc26.1.2 — 帧计算的公共父类型改为对称求解,外加一轮来自审查的加固
 

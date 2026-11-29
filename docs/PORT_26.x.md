@@ -821,6 +821,11 @@ SHA-256   DB05B25F8AA5AC688A77354680EF939D4F3135350E64E7CCFE5996CFAF925927
 **26.2.1 与 26.3 支持不了**:这两版 Minecraft 确实存在,但 OptiFine 对它们**一个构建都没发布**,没有可移植的
 对象 —— 这就是这条线停在 26.2 的原因。
 
+> **2026-11-29 更新(只补新事实,上面的原始判断保留)**:26.3 的预览构建
+> `preview_OptiFine_26.3_HD_U_K3_pre1.jar` 已经发布(页面日期 26.11.2026,构建号 20261126-220521,7,971,830 B,
+> sha256 `fac0351de94993b9bc7feba8d55eae33485c9bda6cf765ec4fcf1e58489048b9`),本线自 **2.2.14** 起支持 26.3
+> (见 `release/notes/mc26.3.md`)。**26.2.1 仍然没有任何 OptiFine 构建。**
+
 ### 1. `Minecraft.setScreen` 在 26.2 没了(编译期直接失败)
 
 26.2 把 `Minecraft.setScreen(Screen)` 换成了 **`setScreenAndShow(Screen)`**。`MixinTitleScreen` 里报告错误用的
@@ -1036,6 +1041,9 @@ Fabric API 做的那条桥就是这个套路)。难点在**参数拿不到**:26.
 (补丁体量 + 钩子计数),一眼就能看出它补完了没有。**截至 2026-09-26 没有这样的构建可等**:BMCLAPI 的 OptiFine 清单里
 26.2 只有 `HD_U_K2 pre1` 这一个(没有 pre2、也没有正式版),26.3 则连一个 OptiFine 构建都没有 —— 也就是说"换一版
 OptiFine 再看"这条路现在不存在,26.2 上光影不可用是当前上游状态下的确定结论,而不是"再等等就好"。
+
+> **2026-11-29 更新**:26.3 已经有预览构建 `K3 pre1`(其 changelog 自己写着 `not working: shaders`),本线自
+> 2.2.14 起支持 26.3;上面关于 **26.2 光影**的结论不变。
 
 **2026-09-27 复核(两条独立来源,结论不变)**:BMCLAPI 的 `versionList`(当时 498 条)与 optifine.net 官方下载页同时
 确认 —— 26.2 仍然只有 `preview_OptiFine_26.2_HD_U_K2_pre1.jar`,而且它是**当前存在的最新 OptiFine 构建**;26.1.2 是

@@ -6,7 +6,7 @@
 
 🇨🇳 中文版 | [🇬🇧 English](./README.md)
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-green.svg)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green.svg)](https://www.minecraft.net/)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-%E2%89%A5%200.19.5-blue.svg)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-MPL--2.0-lightgrey.svg)](LICENSE.txt)
@@ -15,9 +15,9 @@
 
 在 **Fabric Loader** 下加载 **OptiFine**:把 OptiFine 的 jar 和本模组一起放进 `mods/`,启动时会用 OptiFine 自带的补丁器给原版客户端打补丁、重建被搬走的 lambda、修好它重编译留下的缺口,并把打过补丁的 Minecraft 类交给 Loader 的类转换器接管 —— 从而让两者共存于同一个客户端。**不包含、也不分发 OptiFine 本体。**
 
-本分支是 **26.x 线**,对应 **Minecraft 26.2**(当前)与 **Minecraft 26.1.2**。1.21.x 线(Minecraft 1.21 – 1.21.11)在 [`1.21.x` 分支](../../tree/1.21.x)上独立开发,不同线的 jar **不能互相替代**。
+本分支是 **26.x 线**,对应 **Minecraft 26.3**(当前)、**Minecraft 26.2** 与 **Minecraft 26.1.2**。1.21.x 线(Minecraft 1.21 – 1.21.11)在 [`1.21.x` 分支](../../tree/1.21.x)上独立开发,不同线的 jar **不能互相替代**。
 
-**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.2.13`
+**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.2.14`
 
 ## 📦 安装
 
@@ -35,10 +35,11 @@
 
 | Minecraft | jar | OptiFine 构建 | Java | 状态 |
 |---|---|---|---|---|
+| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ 已实机验证(2026-11-29,标题界面 + 一个存档,补丁 579 个类;**不能用光影**,且**开 AA/AF 会闪屏**,见下) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ 已在 **K2_pre4** 上实机验证(2026-10-17,一个存档、约 17 秒,**不能用光影**,见下) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ 已实机验证 |
 
-两个 OptiFine 构建**都是预览版** —— OptiFine 对这两个 Minecraft 版本都还没有正式构建。
+三个 OptiFine 构建**都是预览版** —— OptiFine 对这些 Minecraft 版本都还没有正式构建。
 
 ### OptiFabric 版本 → Minecraft 版本 → 建议的 OptiFine 构建
 
@@ -46,6 +47,7 @@
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
+| `2.2.14+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | preview (no final exists) | `FAC0351D` | 7971830 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
@@ -54,6 +56,8 @@
 ### 26.2 的光影限制
 
 在 **26.2** 上,在 OptiFine 里选择光影包**没有任何效果**:游戏照常不带光影渲染。它**不是崩溃**,也不是本模组造成的 —— 是那个 OptiFine 构建在这个 Minecraft 版本上不加载光影包。自 **2.2.7** 起,模组一旦看到装的是那个构建,就会在同一个标题界面对话框里直接说明。**26.1.2 不受影响。**
+
+**26.3 同样如此,而且原因写在 OptiFine 自己的更新日志里**(K3 pre1:`not working: shaders`);同一份提示框在 26.3 上也会说明,标题是中性的 `OptiFabric: this OptiFine build cannot load shaders`,并带一个 `Continue to main menu` 按钮。另外 26.3 上**开抗锯齿或各向异性过滤都会整屏高频闪烁**(两项都关即正常),见下面的已知问题。
 
 | | |
 |---|---|
@@ -184,6 +188,14 @@ OptiFabric-Reforged/
 ### 已知问题:Litematica 投影 + 光影包会让日志刷满 OpenGL 1282
 
 开着光影包并渲染 Litematica 投影时,OptiFine 会刷出成千上万条 `[Shaders] OpenGL error: 1282 (Invalid operation), program: gbuffers_terrain, at: pre-useProgram`。那个出错的调用**是 Litematica 自己的**(`WorldRendererSchematic.renderBlockLayer` 上传原版的 `ShaderProgram.chunkOffset` uniform,而在 OptiFine 自己的程序绑定时这个操作非法);OptiFine 只是**报告**它,因为 `Shaders.useProgram` 开头就有一句 `checkGLError("pre-useProgram")`。绕开办法:关掉光影包,或停止渲染投影。
+
+### 已知问题:26.3 开抗锯齿或各向异性过滤任一,整屏高频闪烁
+
+Minecraft **26.3** 配 `OptiFine_26.3_HD_U_K3_pre1`,**抗锯齿或各向异性过滤任一开启**就会出现整屏高频闪烁。报告者于 2026-11-29 实测矩阵:`AA 0 + AF 1` 可正常游玩;出现闪烁的组合是 `AA 16 + AF 1`、`AA 0 + AF 16`、`AA 2 + AF 16`、`AA 4 + AF 16`(部分)。全屏与帧率没有影响。两边都没能从静止画面把它测出来,所以上面这组数字是报告者实测的,不是我们的抓帧数据。
+
+两项都属于 OptiFine 自己的纹理路径,本模组没有改:各向异性过滤是 `net.optifine.util.TextureUtils.applyAnisotropicLevel`,走 `EXTTextureFilterAnisotropic` 逐纹理设置;抗锯齿是 OptiFine 自己的 `fxaa_of_*` post chain。这条链在 26.3 上本身也不完整 —— OptiFine 会打印 `Resource not found: minecraft:shaders/post/fxaa_of_2x.json`(以及 `_4x`),因为它的 jar 把链放在 `assets/minecraft/post_effect/`、把着色器阶段放在 `shaders/post/`,却没有它仍在请求的那个旧路径 JSON。本项目的修复只在某个 post effect 文件的格式是该版本读不了的时候才重写,而 26.3 预览版的格式本来就是对的,因此这里没有改动 OptiFine 的任何内容。
+
+绕开办法:**两项都关** —— 抗锯齿 0、各向异性过滤 1。
 
 ## 🔐 许可
 

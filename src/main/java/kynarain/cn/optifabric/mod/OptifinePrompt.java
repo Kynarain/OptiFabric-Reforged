@@ -102,7 +102,7 @@ public final class OptifinePrompt {
 					+ " (remembered in config/" + ACK_FILE + ")");
 			System.out.println("[OptiFabric] Play Minecraft " + expected.mc + " without shaders; a build that loads them"
 					+ " would appear on " + OptifineSupport.OFFICIAL_DOWNLOAD_PAGE);
-			OptifabricError.setError("The newest OptiFine build for this Minecraft version does not load shader packs:"
+			OptifabricError.setNotice("The newest OptiFine build for this Minecraft version does not load shader packs:"
 					+ " selecting one in OptiFine has no effect with this build (%s), so the game keeps rendering"
 					+ " without it.\n\nThis mod cannot add that back - OptiFabric repairs what OptiFine's recompile"
 					+ " changed, and there is no shader path here to repair.\n\nPlay Minecraft %s without shaders, or"

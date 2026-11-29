@@ -10,9 +10,15 @@ import java.io.StringWriter;
 public class OptifabricError {
 	private static String error;
 	private static String stack;
+	private static boolean notice;
 
 	public static boolean hasError() {
 		return error != null;
+	}
+
+	/** Whether the message on screen is a capability notice rather than a failure; only a notice is not red. */
+	public static boolean isNotice() {
+		return notice;
 	}
 
 	public static String getError() {
@@ -21,15 +27,27 @@ public class OptifabricError {
 
 	public static void setError(String error) {
 		OptifabricError.error = error;
+		notice = false;
 	}
 
 	public static void setError(Throwable t, String error) {
 		OptifabricError.error = error;
+		notice = false;
 		logError(t);
 	}
 
 	public static void setError(String error, Object... args) {
 		OptifabricError.error = String.format(error, args);
+		notice = false;
+	}
+
+	/**
+	 * A message that is not a failure: the mod started and works, but the OptiFine build in use cannot do
+	 * something. The title screen renders it with a neutral heading and no trace behind it.
+	 */
+	public static void setNotice(String error, Object... args) {
+		OptifabricError.error = String.format(error, args);
+		notice = true;
 	}
 
 	public static void logError(Throwable t) {

@@ -38,13 +38,13 @@ if (Test-Path -LiteralPath $docsGate) {
 $root = Split-Path -Parent $PSScriptRoot
 # 本仓库只有 26.x 一条发布线(见 release\MANUAL_RELEASE.md)。
 # 版本基数:$defaultModVersion 是这一线**当前在发**的那个产物的版本号 —— 26.2 那一份。
-$versions = @("26.1.2", "26.2")
-$defaultModVersion = "2.2.13"
+$versions = @("26.1.2", "26.2", "26.3")
+$defaultModVersion = "2.2.14"
 # 逐 MC 版本的例外值:某个版本单独升过版就写在这里。26.1.2 曾在 2.0.0 上发布,2.2.6 起它与 26.2 一起升版
 # (两个 jar 的内容同源),所以这张表是空的 —— 与 1.21.x 线一样:值等于基数的条目是多余的,还会在整线升版时
 # 被落在后面。万一以后只给某一个 MC 版本升版,-Mc 会把值写回这里,另一条仍用上面的基数;整条线一起升版用
 # -Kind / -Set(见 docs\VERSIONING.md 第五节)。
-$modVersions = @{}
+$modVersions = @{ "26.1.2" = "2.2.13"; "26.2" = "2.2.13" }
 # 产物名与显示名也是这一线自己的:mod id 是 optifabric_reforged(见根目录 build.gradle),
 # 所以 jar 名与显示名与另一条线(1.21.x,在自己的分支上)不同。下面几张逐版本覆盖表现在都是空的 ——
 # 只有某个 MC 版本要用别的产物名 / 显示名 / tag 分支时才往里加一条。
@@ -61,7 +61,7 @@ $modTagTargets = @{}
 # 否则两个条目抢同一个 tag,第二个 `gh release create` 会因为 tag 已存在而失败(2.2.4 之前这条一直是手工
 # 绕过的,见 release\MANUAL_RELEASE.md 文首)。26.2 那一份继续用裸标签(仓库的 Latest 徽章归它)。
 $defaultTagSuffix = ""
-$modTagSuffixes = @{ "26.1.2" = "+mc26.1.2" }
+$modTagSuffixes = @{ "26.1.2" = "+mc26.1.2"; "26.2" = "+mc26.2" }
 
 if ($Version -ne "all") {
 	if ($versions -notcontains $Version) { throw "未知版本: $Version(可选:" + ($versions -join ", ") + ")" }

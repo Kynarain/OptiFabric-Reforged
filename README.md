@@ -6,7 +6,7 @@
 
 [🇨🇳 中文版](./README_CN.md) | 🇬🇧 English
 
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-green.svg)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green.svg)](https://www.minecraft.net/)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-%E2%89%A5%200.19.5-blue.svg)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-25-orange.svg)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/License-MPL--2.0-lightgrey.svg)](LICENSE.txt)
@@ -15,9 +15,9 @@
 
 Load **OptiFine** under **Fabric Loader**: put OptiFine's jar next to this mod and it patches the vanilla client with OptiFine's own patcher, rebuilds the lambdas whose targets moved, repairs what OptiFine's recompiler left behind, and hands the patched Minecraft classes to Loader's class transformer — so both mods can live in one client. **OptiFine itself is not bundled or redistributed.**
 
-This is the **26.x line** and covers **Minecraft 26.2** (current) and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
+This is the **26.x line** and covers **Minecraft 26.3** (current), **Minecraft 26.2** and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
 
-**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.2.13`
+**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.2.14`
 
 ## 📦 Installation
 
@@ -35,10 +35,11 @@ This line is called **Reforged** because it carries **its own mod id** (`optifab
 
 | Minecraft | jar | OptiFine build | Java | State |
 |---|---|---|---|---|
+| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ verified in game (2026-11-29, one world + title screen, 579 classes patched; **no shaders** and **AA/AF flicker** — see below) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ verified in game on **K2_pre4** (2026-10-17, one world, about 17 s; **no shaders** — see below) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ verified in game |
 
-Both OptiFine builds are **previews** — OptiFine has no final release for either Minecraft version yet.
+All three OptiFine builds are **previews** — OptiFine has no final release for any of these Minecraft versions yet.
 
 ### OptiFabric version → Minecraft version → recommended OptiFine build
 
@@ -46,6 +47,7 @@ This is the same list the mod itself carries and `release\notes\mc<MC>.md` state
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
+| `2.2.14+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | preview (no final exists) | `FAC0351D` | 7971830 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
@@ -54,6 +56,8 @@ The **SHA-256** column carries the first eight hex digits of the file, and **Byt
 ### The 26.2 shader limitation
 
 On **26.2**, selecting a shader pack in OptiFine **does nothing** with this OptiFine build: the game keeps rendering without it. It is not a crash and not this mod's doing — that build does not load shader packs on this Minecraft version. Since **2.2.7** the mod says so in the same title-screen dialog as soon as it sees that build installed. **26.1.2 is not affected.**
+
+**26.3 behaves the same way, and OptiFine's own changelog says so** (K3 pre1: `not working: shaders`). The dialog on 26.3 uses the neutral heading `OptiFabric: this OptiFine build cannot load shaders` and carries a `Continue to main menu` button. Separately, on 26.3 turning **either antialiasing or anisotropic filtering on** makes the whole screen flicker at high frequency — with both off it plays normally; see the known issue below.
 
 | | |
 |---|---|
@@ -184,6 +188,24 @@ Log lines that are normal and can be ignored:
 ### Known issue: Litematica schematics + a shader pack floods the log with OpenGL 1282
 
 With a shader pack enabled and a Litematica schematic being rendered, OptiFine logs thousands of `[Shaders] OpenGL error: 1282 (Invalid operation), program: gbuffers_terrain, at: pre-useProgram`. The failing call is **Litematica's own** (`WorldRendererSchematic.renderBlockLayer` uploads the vanilla `ShaderProgram.chunkOffset` uniform, which is invalid while OptiFine's program is bound); OptiFine only **reports** it, because `Shaders.useProgram` starts with `checkGLError("pre-useProgram")`. Workarounds: disable the shader pack, or stop rendering the schematic.
+
+### Known issue: high-frequency flicker on 26.3 when antialiasing or anisotropic filtering is on
+
+On Minecraft **26.3** with `OptiFine_26.3_HD_U_K3_pre1`, turning on **either** OptiFine's antialiasing **or**
+its anisotropic filtering produces a fast full-screen flicker. The reporter walked the matrix on 2026-11-29:
+`AA 0 + AF 1` plays normally, and the flicker comes back with `AA 16 + AF 1`, `AA 0 + AF 16`,
+`AA 2 + AF 16` and `AA 4 + AF 16` (partial). Fullscreen and frame rate made no difference. Neither of us could
+measure it from a still frame, so the numbers above are the reporter's, not a capture.
+
+Both switches are OptiFine's own texture path, and this mod does not patch it: the anisotropic filter is
+`net.optifine.util.TextureUtils.applyAnisotropicLevel`, applying `EXTTextureFilterAnisotropic` per texture,
+and antialiasing is OptiFine's own `fxaa_of_*` post chain. That chain is also incomplete on 26.3 - OptiFine
+logs `Resource not found: minecraft:shaders/post/fxaa_of_2x.json` (and `_4x`) because its jar ships the chain
+under `assets/minecraft/post_effect/` and its shader stages under `shaders/post/`, without the old-path JSON
+it still asks for. The repair in this project only rewrites a post-effect file whose format the release
+cannot parse, and the 26.3 preview's format is already correct, so nothing of OptiFine's is modified here.
+
+Workaround: leave **both** off - Antialiasing 0 and Anisotropic Filtering 1.
 
 ## 🔐 License
 

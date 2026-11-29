@@ -28,8 +28,6 @@ package kynarain.cn.optifabric.mixin;
 
 import java.io.File;
 
-import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,7 +36,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
@@ -47,6 +44,7 @@ import net.minecraft.util.Util;
 
 import net.fabricmc.loader.api.FabricLoader;
 
+import kynarain.cn.optifabric.gui.OptifabricNoticeScreen;
 import kynarain.cn.optifabric.mod.OptifabricError;
 import kynarain.cn.optifabric.mod.OptifinePrompt;
 import kynarain.cn.optifabric.mod.OptifineVersion;
@@ -57,6 +55,9 @@ import kynarain.cn.optifabric.mod.OptifineVersion;
  */
 @Mixin(TitleScreen.class)
 public abstract class MixinTitleScreen extends Screen {
+	/** Shown once per launch: the Continue button returns to a freshly initialised title screen. */
+	private static boolean shown;
+
 	@Shadow
 	private boolean fading;
 	@Shadow
@@ -74,10 +75,13 @@ public abstract class MixinTitleScreen extends Screen {
 		// SAME / NEWER / any final build never get past it.
 		OptifinePrompt.gate();
 
-		if (!OptifabricError.hasError()) return;
+		//Without this guard a real error would simply put the same dialog back up in a loop: the Continue button
+		//returns to a freshly initialised title screen, whose init runs the gate again.
+		if (!OptifabricError.hasError() || shown) return;
+		shown = true;
 
-		String actionButtonText, helpButtonText;
-		BooleanConsumer action;
+		String leftButtonText, rightButtonText;
+		Runnable leftAction, rightAction;
 		String modsPath = new File(FabricLoader.getInstance().getGameDirectory(), "mods").getAbsolutePath();
 		String logsPath = new File(FabricLoader.getInstance().getGameDirectory(), "logs").getAbsolutePath();
 		String readme = "https://github.com/Kynarain/OptiFabric-Reforged/blob/26.x/README.md";
@@ -93,23 +97,34 @@ public abstract class MixinTitleScreen extends Screen {
 		case CORRUPT_ZIP:
 		case INCOMPATIBLE:
 		case DUPLICATED:
-			actionButtonText = "Copy mods folder path";
-			helpButtonText = "Copy help link";
-			action = help -> minecraft.keyboardHandler.setClipboard(help ? readme : modsPath);
+			leftButtonText = "Copy help link";
+			rightButtonText = "Copy mods folder path";
+			leftAction = () -> minecraft.keyboardHandler.setClipboard(readme);
+			rightAction = () -> minecraft.keyboardHandler.setClipboard(modsPath);
 			break;
 
 		case INTERNAL_ERROR: //Something wrong with OptiFabric itself
 		default: {
 			String stack = OptifabricError.getErrorLog();
-			actionButtonText = stack != null ? "Copy stack-trace" : "Copy logs folder path";
-			helpButtonText = "Copy issues link";
-			action = help -> minecraft.keyboardHandler.setClipboard(help ? issues : stack != null ? stack : logsPath);
+			String copied = stack != null ? stack : logsPath;
+			leftButtonText = "Copy issues link";
+			rightButtonText = stack != null ? "Copy stack-trace" : "Copy logs folder path";
+			leftAction = () -> minecraft.keyboardHandler.setClipboard(issues);
+			rightAction = () -> minecraft.keyboardHandler.setClipboard(copied);
 			break;
 		}
 		}
 
-		minecraft.setScreenAndShow(new ConfirmScreen(action, Component.literal("There was an error loading OptiFabric!").withStyle(ChatFormatting.RED),
-				Component.literal(OptifabricError.getError()), Component.literal(helpButtonText).withStyle(ChatFormatting.GREEN), Component.literal(actionButtonText)));
+		//A notice is not a failure: the mod started and works, the OptiFine build just cannot do something. It
+		//gets a neutral heading instead of the red "error loading" one, which used to make the no-shaders notice
+		//read as if OptiFabric had failed to load.
+		boolean notice = OptifabricError.isNotice();
+		Component heading = notice
+				? Component.literal("OptiFabric: this OptiFine build cannot load shaders").withStyle(ChatFormatting.YELLOW)
+				: Component.literal("There was an error loading OptiFabric!").withStyle(ChatFormatting.RED);
+
+		minecraft.setScreenAndShow(new OptifabricNoticeScreen(heading, Component.literal(OptifabricError.getError()),
+				notice ? 0xFFFFFF55 : 0xFFFF5555, leftButtonText, leftAction, rightButtonText, rightAction));
 	}
 
 	@Inject(method = "extractRenderState", at = @At("RETURN"))

@@ -14,15 +14,19 @@ import java.util.regex.Pattern;
  * The support table of this line: the newest OptiFine build this OptiFabric release knows about for each
  * Minecraft release it covers. That is the build the prompt recommends and the one its download button fetches.
  *
- * <p>Nothing here is invented. {@code https://optifine.net/downloads} is the only source, read on 2026-10-02:
+ * <p>Nothing here is invented. {@code https://optifine.net/downloads} is the only source, last read on
+ * 2026-11-29:
  * <ul>
- *   <li><b>26.2</b> has <em>preview only</em> ("Preview versions": {@code OptiFine HD U K2 pre1}, 22.09.2026)
- *       and an <em>empty</em> main table, so the newest final build for 26.2 does not exist and the newest
+ *   <li><b>26.3</b> has <em>preview only</em> ("Preview versions": {@code OptiFine HD U K3 pre1}, 26.11.2026) and
+ *       an <em>empty</em> main table; its own changelog says {@code not working: shaders} outright, which is what
+ *       the {@code NOTE_NO_SHADERS} on its row records;</li>
+ *   <li><b>26.2</b> is in the same state: {@code pre1} (22.09.2026) was its first preview and {@code pre5} is the
+ *       newest one, with an empty main table, so the newest final build for 26.2 does not exist and the newest
  *       preview is what this row names;</li>
  *   <li><b>26.1.2</b> is in the same state ({@code OptiFine HD U K1 pre2}, 22.06.2026, and {@code pre1} before
  *       it, with an empty main table);</li>
- *   <li>every other 26.x release the site lists ({@code 26.1}, {@code 26.1.1}, {@code 26.1.3}, {@code 26.2.1},
- *       {@code 26.3}) has no build at all, which is why this table has exactly two rows.</li>
+ *   <li>every other 26.x release the site lists ({@code 26.1}, {@code 26.1.1}, {@code 26.1.3}, {@code 26.2.1})
+ *       has no build at all.</li>
  * </ul>
  * The rule the rows follow is the one in the project README: <b>the newest final build for that Minecraft
  * release if one exists, otherwise the newest preview</b> - so a preview is only ever named by a row whose
@@ -73,6 +77,7 @@ public final class OptifineSupport {
 			//
 			// The prompt only ever names a *preview* that is older than this row: a final build the user already
 			// has is a proper release, so a newer final - or a final at all - is not worth interrupting them for.
+			new Build("26.3", "HD_U_K3", "pre1", "preview_OptiFine_26.3_HD_U_K3_pre1.jar", NOTE_NO_SHADERS),
 			new Build("26.2", "HD_U_K2", "pre5", "preview_OptiFine_26.2_HD_U_K2_pre5.jar", NOTE_NO_SHADERS),
 			new Build("26.1.2", "HD_U_K1", "pre2", "preview_OptiFine_26.1.2_HD_U_K1_pre2.jar", null));
 
