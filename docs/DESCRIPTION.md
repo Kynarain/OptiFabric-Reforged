@@ -37,7 +37,7 @@ A Fabric mod that brings **OptiFine** to Fabric. Put OptiFabric and **your own O
 | **26.2** | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` (**Java 25**) |
 | **26.1.2** | `OptiFabric-Reforged-2.2.13+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` (**Java 25**) |
 
-Those are the cuts OptiFine has a build for on this line (26.1, 26.1.1, 26.1.3 and 26.2.1 still have empty build lists), and each new release needs its own port — **no jar of this line runs on another release**. 26.3 used to be in that empty list too; the 26.3 preview (`K3 pre1`) landed on 2026-11-29 and this line supports it from **2.2.14**, while 26.2.1 still cannot be supported until OptiFine publishes a build for it. The other line, 1.21.x (obfuscated, ten releases), lives on its own branch and its jars are not interchangeable with this one.
+Those are the cuts OptiFine has a build for on this line (26.1, 26.1.1, 26.1.3 and 26.2.1 still have empty build lists), and each new release needs its own port — **no jar of this line runs on another release**. 26.3 used to be in that empty list too; the 26.3 preview (`K3 pre1`) landed on 2026-11-29 and this line supports it from **2.3.0**, while 26.2.1 still cannot be supported until OptiFine publishes a build for it. The other line, 1.21.x (obfuscated, ten releases), lives on its own branch and its jars are not interchangeable with this one.
 
 ### Why it is needed
 
@@ -110,7 +110,7 @@ Offline, every class is loaded and linked in a single loader (the same way the g
 
 - **Conflicts with Sodium** — both are renderers; do not install them together.
 - **Java 25 is required** — starting 26.2 (or 26.1.2) on Java 21 fails before the game window appears. That is the game's own requirement, not this mod's.
-- **Nothing after 26.2 was supported until 26.3's preview appeared** — 26.2.1 still has no OptiFine build at all, and every new release needs its own port. 26.3 gained one (`K3 pre1`, preview) and is supported from **2.2.14**; 26.2.1 remains unsupported.
+- **Nothing after 26.2 was supported until 26.3's preview appeared** — 26.2.1 still has no OptiFine build at all, and every new release needs its own port. 26.3 gained one (`K3 pre1`, preview) and is supported from **2.3.0**; 26.2.1 remains unsupported.
 - **The 26.2 OptiFine is a preview build** (`HD_U_K2_pre5`; `pre1`..`pre4` also exist and are still accepted).
 - **Shaders are not available on 26.2 with this OptiFine build.** Its `Shaders.loadShaderPack` cancels the load outright (`[Shaders] No shaderpack loaded.`), and that is left exactly as OptiFine wrote it. OptiFine's shader settings still let you pick a pack and it then **silently does nothing**. Forcing the load back on — what `2.1.0` did — is worse: with `ComplementaryReimagined_r5.9.1.zip` selected the game logged `[Shaders] Loaded shaderpack: …`, compiled 27 shader programs, and drew **only particles, with the blocks see-through**, with no error in any log; the same instance with `shaderPack=OFF` drew normally. On 26.1.2 shaders work as before.
 - **Incompatible with RyoamicLights** — OptiFine replaces the whole video settings screen (including its superclass), which makes that mod's injection fail and crashes as soon as the screen is opened. OptiFine has **built-in dynamic lights** (Video Settings → Quality → Dynamic Lights), so it is not needed. (Confirmed on the 1.20.6 port; declared the same way here.)
@@ -177,7 +177,7 @@ A port of [Chocohead/OptiFabric](https://github.com/Chocohead/OptiFabric) by Mod
 | **26.2** | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar`(**要 Java 25**) |
 | **26.1.2** | `OptiFabric-Reforged-2.2.13+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar`(**要 Java 25**) |
 
-这些是这一线上 OptiFine 出过构建的版本(26.1 / 26.1.1 / 26.1.3 / 26.2.1 的构建列表仍然是空的),而且每再来一个版本都要各自重新移植 —— **别拿这个 jar 去顶别的版本**。26.3 原来也在这张空表里:它的预览构建(`K3 pre1`)在 2026-11-29 出现,本线自 **2.2.14** 起支持它;26.2.1 在 OptiFine 发布构建之前仍然支持不了。另一条线是 1.21.x(混淆名,十个 MC 版本),在自己的分支上,两边的 jar 不能互相替代。
+这些是这一线上 OptiFine 出过构建的版本(26.1 / 26.1.1 / 26.1.3 / 26.2.1 的构建列表仍然是空的),而且每再来一个版本都要各自重新移植 —— **别拿这个 jar 去顶别的版本**。26.3 原来也在这张空表里:它的预览构建(`K3 pre1`)在 2026-11-29 出现,本线自 **2.3.0** 起支持它;26.2.1 在 OptiFine 发布构建之前仍然支持不了。另一条线是 1.21.x(混淆名,十个 MC 版本),在自己的分支上,两边的 jar 不能互相替代。
 
 ### 为什么需要它
 
@@ -250,7 +250,7 @@ Fabric API 可以一起加载(本模组专门针对它做过适配;26.2 实测 0
 
 - **与 Sodium 冲突**:两者都是渲染器,请勿同时安装。
 - **必须用 Java 25**:用 Java 21 启动 26.2(或 26.1.2)会在游戏窗口出现之前就失败。这是游戏本身的要求、不是本模组的限制。
-- **26.2 之后原先都不支持**:26.2.1 至今没有 OptiFine 构建,每个新版本都需要各自重新移植;26.3 的预览构建(`K3 pre1`)出现后,本线自 **2.2.14** 起支持它,26.2.1 仍然不支持。
+- **26.2 之后原先都不支持**:26.2.1 至今没有 OptiFine 构建,每个新版本都需要各自重新移植;26.3 的预览构建(`K3 pre1`)出现后,本线自 **2.3.0** 起支持它,26.2.1 仍然不支持。
 - **26.2 的 OptiFine 是 preview 构建**(`HD_U_K2_pre5`;`pre1`..`pre4` 也存在并且仍被接受)。
 - **26.2 上光影不可用(这个 OptiFine 构建的限制)**:它的 `Shaders.loadShaderPack` 直接把加载取消掉(日志 `[Shaders] No shaderpack loaded.`),现在这段字节码**原样留成 OptiFine 写的样子**。OptiFine 的光影设置里仍然可以选包,选了**什么都不会发生、也不会报错**。把加载强行打开(`2.1.0` 的做法)只会更糟:选 `ComplementaryReimagined_r5.9.1.zip` 时日志打出 `[Shaders] Loaded shaderpack: …`、编译 27 个 program,而画面**只画粒子、方块透明**,任何日志里都没有报错;同一个实例把 `shaderPack=OFF` 就正常。26.1.2 上光影照旧可用。
 - **与 RyoamicLights 不兼容**:OptiFine 把视频设置界面整个换成了自己的实现(连父类都换掉),该模组注入失败会导致开界面即崩。OptiFine **自带动态光源**(视频设置 → 品质 → 动态光源),不需要它。(该结论来自 1.20.6 移植的实测,这里沿用同样的声明。)

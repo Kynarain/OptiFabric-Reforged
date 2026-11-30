@@ -17,7 +17,7 @@
 
 本分支是 **26.x 线**,对应 **Minecraft 26.3**(当前)、**Minecraft 26.2** 与 **Minecraft 26.1.2**。1.21.x 线(Minecraft 1.21 – 1.21.11)在 [`1.21.x` 分支](../../tree/1.21.x)上独立开发,不同线的 jar **不能互相替代**。
 
-**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.2.14`
+**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.3.0`
 
 ## 📦 安装
 
@@ -35,7 +35,7 @@
 
 | Minecraft | jar | OptiFine 构建 | Java | 状态 |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ 已实机验证(2026-11-29:标题界面 + 一个存档,补丁 579 个类;2026-11-30:OptiFine 视频设置界面可正常打开;**不能用光影**,且**开 AA/AF 会闪屏**,见下) |
+| 26.3 | `OptiFabric-Reforged-2.3.0+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ 已实机验证(2026-11-29:标题界面 + 一个存档,补丁 579 个类;2026-11-30:OptiFine 视频设置界面可正常打开;**不能用光影**,且**开 AA/AF 会闪屏**,见下) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ 已在 **K2_pre4** 上实机验证(2026-10-17,一个存档、约 17 秒,**不能用光影**,见下) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ 已实机验证 |
 
@@ -47,7 +47,7 @@
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
-| `2.2.14+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | preview (no final exists) | `FAC0351D` | 7971830 |
+| `2.3.0+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | preview (no final exists) | `FAC0351D` | 7971830 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
