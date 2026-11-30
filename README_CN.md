@@ -35,7 +35,7 @@
 
 | Minecraft | jar | OptiFine 构建 | Java | 状态 |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ 已实机验证(2026-11-29,标题界面 + 一个存档,补丁 579 个类;**不能用光影**,且**开 AA/AF 会闪屏**,见下) |
+| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ 已实机验证(2026-11-29:标题界面 + 一个存档,补丁 579 个类;2026-11-30:OptiFine 视频设置界面可正常打开;**不能用光影**,且**开 AA/AF 会闪屏**,见下) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ 已在 **K2_pre4** 上实机验证(2026-10-17,一个存档、约 17 秒,**不能用光影**,见下) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ 已实机验证 |
 

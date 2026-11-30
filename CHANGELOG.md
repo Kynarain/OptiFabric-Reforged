@@ -34,7 +34,7 @@
 
 - 干净实例(Fabric Loader 0.19.5 + Java 25 + 只有本模组与 OptiFine `K3 pre1`):标题界面 `Sound engine started`、12 个 atlas 创建、进存档 6 分 39 秒无崩溃、`crash-reports` 为 0;
 - 离线校验(与 26.2 同一套 `VerifyPatched`,Fabric API `0.167.0+26.3`):`Prepared 579 patched classes (0 skipped, 0 failed)`、`verified OK: 579`、`FAILED: 0`、`ASM verifier problems: 0`;扫描器 `AtTargetScan` / `RefmapScan` / `LambdaScan` 全 0;
-- OptiFine 自身 888 个类:882 个 `verified OK`,2 个仅 Forge(不适用);**4 个只在"打过补丁的" `OptionInstance` 上成立**(`IteratableOptionOF` / `IterableOptionBool` / `IterableOptionInt` / `SliderPercentageOptionOF` —— 26.3 原版的 `OptionInstance` 是 `final`,OptiFine 自己用 7,036 字节的 xdelta 把它改掉,而校验器链接的是**未打补丁**的原版 jar),同因另有 836 个 OptiFine 成员引用只在补丁后的类里可解析。这 4 个类只在**打开 OptiFine 视频设置界面**时构造,26.3 上还没实测过那个界面;
+- OptiFine 自身 888 个类:882 个 `verified OK`,2 个仅 Forge(不适用);**4 个只在"打过补丁的" `OptionInstance` 上成立**(`IteratableOptionOF` / `IterableOptionBool` / `IterableOptionInt` / `SliderPercentageOptionOF` —— 26.3 原版的 `OptionInstance` 是 `final`,OptiFine 自己用 7,036 字节的 xdelta 把它改掉,而校验器链接的是**未打补丁**的原版 jar),同因另有 836 个 OptiFine 成员引用只在补丁后的类里可解析。**这 4 个类是校验口径造成的误报**:2026-11-30 实测,26.3 上打开 OptiFine 的视频设置界面正常(界面显示 `OptiFine HD K3_pre1`),日志里没有任何 `IncompatibleClassChangeError`,也没有崩溃报告;
 - 单测 11 个全过(`ClassCacheTest` 6 + `ZipUtilsTest` 5);
 - 文档门禁:`relative links 0 broken / version numbers 0 stale / encoding 0 problems`。
 

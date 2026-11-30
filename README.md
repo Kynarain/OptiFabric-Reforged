@@ -35,7 +35,7 @@ This line is called **Reforged** because it carries **its own mod id** (`optifab
 
 | Minecraft | jar | OptiFine build | Java | State |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ verified in game (2026-11-29, one world + title screen, 579 classes patched; **no shaders** and **AA/AF flicker** — see below) |
+| 26.3 | `OptiFabric-Reforged-2.2.14+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre1.jar` | 25 | ✅ verified in game (2026-11-29: title screen + one world, 579 classes patched; 2026-11-30: OptiFine's video settings screen opens; **no shaders** and **AA/AF flicker** — see below) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ verified in game on **K2_pre4** (2026-10-17, one world, about 17 s; **no shaders** — see below) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ verified in game |
 
