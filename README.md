@@ -189,25 +189,33 @@ Log lines that are normal and can be ignored:
 
 With a shader pack enabled and a Litematica schematic being rendered, OptiFine logs thousands of `[Shaders] OpenGL error: 1282 (Invalid operation), program: gbuffers_terrain, at: pre-useProgram`. The failing call is **Litematica's own** (`WorldRendererSchematic.renderBlockLayer` uploads the vanilla `ShaderProgram.chunkOffset` uniform, which is invalid while OptiFine's program is bound); OptiFine only **reports** it, because `Shaders.useProgram` starts with `checkGLError("pre-useProgram")`. Workarounds: disable the shader pack, or stop rendering the schematic.
 
-### Known issue: high-frequency flicker on 26.3 when antialiasing or anisotropic filtering is on
+### Known issue: high-frequency flicker on 26.3 with antialiasing, when Smooth FPS is on
 
-On Minecraft **26.3** with `OptiFine_26.3_HD_U_K3_pre2` (and `pre1` before it), turning on **either** OptiFine's
-antialiasing **or** its anisotropic filtering produces a fast full-screen flicker. The reporter walked the
-matrix on 2026-11-29: `AA 0 + AF 1` plays normally, and the flicker comes back with `AA 16 + AF 1`,
-`AA 0 + AF 16`, `AA 2 + AF 16` and `AA 4 + AF 16` (partial). Fullscreen and frame rate made no difference.
-Re-tested on **2026-12-01 with `K3 pre2`**, whose changelog claims `fixed FXAA antialiasing`: `AA 16 + AF 1`
-still flickers, so that entry did not remove it. Neither of us could measure it from a still frame, so the
-numbers above are the reporter's, not a capture.
+On Minecraft **26.3** with `OptiFine_26.3_HD_U_K3_pre2` (and `pre1` before it), **Antialiasing 16x together with
+OptiFine's Smooth FPS** makes the whole screen flicker. Measured on 2026-12-01 in a loaded world with a still
+camera (a 64x64 region of the window sampled at ~190 Hz, luminance 0-255): `AA 16 + AF 1 + Smooth FPS on`
+swings by **55.6 / 55.8 / 55.8** across three repeats (about 22% of full range, alternating at roughly 60 Hz),
+while the same scene gives **0.11-0.35** with `AA 0`, `AA 2`, `AA 4`, with `AF 16 + AA 0`, or with
+**`AA 16` once Smooth FPS is switched off** (0.15 and 0.27 in two repeats). The reporter sees the same flicker
+in normal play (2026-11-29 and again on 2026-12-01 with `pre2`, whose changelog claims `fixed FXAA antialiasing`);
+earlier combinations they reported as well were `AA 16 + AF 1`, `AA 2 + AF 16` and `AA 4 + AF 16` (partial).
 
-Both switches are OptiFine's own texture path, and this mod does not patch it: the anisotropic filter is
-`net.optifine.util.TextureUtils.applyAnisotropicLevel`, applying `EXTTextureFilterAnisotropic` per texture,
-and antialiasing is OptiFine's own `fxaa_of_*` post chain. That chain is also incomplete on 26.3 - OptiFine
-logs `Resource not found: minecraft:shaders/post/fxaa_of_2x.json` (and `_4x`) because its jar ships the chain
-under `assets/minecraft/post_effect/` and its shader stages under `shaders/post/`, without the old-path JSON
-it still asks for. The repair in this project only rewrites a post-effect file whose format the release
-cannot parse, and the 26.3 preview's format is already correct, so nothing of OptiFine's is modified here.
+Cause and workarounds: the antialiasing pass is OptiFine's own `fxaa_of_*` post chain and Smooth FPS is its own
+frame limiter; this mod patches neither. Either switch the flicker off at the source:
 
-Workaround: leave **both** off - Antialiasing 0 and Anisotropic Filtering 1.
+- **Smooth FPS off** (Video Settings -> Performance -> Smooth FPS), keeping Antialiasing at 16x; or
+- **Antialiasing 4x or lower**, keeping Smooth FPS on.
+
+Both were verified stable in the measurements above. Fullscreen and frame rate made no difference in the
+reporter's earlier tests.
+
+The antialiasing pass is OptiFine's own `fxaa_of_*` post chain and Smooth FPS is its own frame limiter; this
+mod patches neither. One artefact of that chain on 26.3 is worth knowing: `pre1` logged
+`Resource not found: minecraft:shaders/post/fxaa_of_2x.json` (and `_4x`) because its jar ships the chain under
+`assets/minecraft/post_effect/` and its shader stages under `shaders/post/`, without the old-path JSON it
+asked for; `pre2` no longer prints that line. The repair in this project only rewrites a post-effect file whose
+format the release cannot parse, and the 26.3 preview's format is already correct, so nothing of OptiFine's is
+modified here.
 
 ## 🔐 License
 

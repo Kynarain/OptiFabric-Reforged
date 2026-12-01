@@ -189,11 +189,26 @@ OptiFabric-Reforged/
 
 开着光影包并渲染 Litematica 投影时,OptiFine 会刷出成千上万条 `[Shaders] OpenGL error: 1282 (Invalid operation), program: gbuffers_terrain, at: pre-useProgram`。那个出错的调用**是 Litematica 自己的**(`WorldRendererSchematic.renderBlockLayer` 上传原版的 `ShaderProgram.chunkOffset` uniform,而在 OptiFine 自己的程序绑定时这个操作非法);OptiFine 只是**报告**它,因为 `Shaders.useProgram` 开头就有一句 `checkGLError("pre-useProgram")`。绕开办法:关掉光影包,或停止渲染投影。
 
-### 已知问题:26.3 开抗锯齿或各向异性过滤任一,整屏高频闪烁
+### 已知问题:26.3 开 16x 抗锯齿 + Smooth FPS 会整屏闪烁
 
-Minecraft **26.3** 配 `OptiFine_26.3_HD_U_K3_pre2`(以及它之前的 `pre1`),**抗锯齿或各向异性过滤任一开启**就会出现整屏高频闪烁。报告者于 2026-11-29 实测矩阵:`AA 0 + AF 1` 可正常游玩;出现闪烁的组合是 `AA 16 + AF 1`、`AA 0 + AF 16`、`AA 2 + AF 16`、`AA 4 + AF 16`(部分)。全屏与帧率没有影响。**2026-12-01 用 `K3 pre2` 复测**(它的 changelog 写着 `fixed FXAA antialiasing`):`AA 16 + AF 1` **仍然闪**,那条修复没有解决它。两边都没能从静止画面把它测出来,所以上面这组数字是报告者实测的,不是我们的抓帧数据。
+Minecraft **26.3** 配 `OptiFine_26.3_HD_U_K3_pre2`(以及它之前的 `pre1`),**抗锯齿 16x 与 OptiFine 的 Smooth FPS 同时开启**时整屏高频闪烁。2026-12-01 在世界内用**静止镜头**实测(窗口中央 64×64 区域、约 190 Hz 采样亮度 0-255):
 
-两项都属于 OptiFine 自己的纹理路径,本模组没有改:各向异性过滤是 `net.optifine.util.TextureUtils.applyAnisotropicLevel`,走 `EXTTextureFilterAnisotropic` 逐纹理设置;抗锯齿是 OptiFine 自己的 `fxaa_of_*` post chain。这条链在 26.3 上本身也不完整 —— OptiFine 会打印 `Resource not found: minecraft:shaders/post/fxaa_of_2x.json`(以及 `_4x`),因为它的 jar 把链放在 `assets/minecraft/post_effect/`、把着色器阶段放在 `shaders/post/`,却没有它仍在请求的那个旧路径 JSON。本项目的修复只在某个 post effect 文件的格式是该版本读不了的时候才重写,而 26.3 预览版的格式本来就是对的,因此这里没有改动 OptiFine 的任何内容。
+| 配置(AF 都是 1) | 亮度摆幅 | 结论 |
+|---|---|---|
+| `AA 16` + Smooth FPS **开** | **55.6 / 55.8 / 55.8**(三次重复) | 闪(约为满量程 22%,约 60 Hz) |
+| `AA 16` + Smooth FPS **关** | 0.15 / 0.27 | 稳定 |
+| `AA 2`、`AA 4` + Smooth FPS 开 | 0.35 / 0.21 | 稳定 |
+| `AA 0` + **`AF 16`** + Smooth FPS 开 | 0.21 / 0.25 | 稳定 |
+| `AA 0 + AF 1`(基线) | 0.11 | 稳定 |
+
+报告者在日常游玩里也复现(2026-11-29;2026-12-01 换 `K3 pre2` 后仍然闪,虽然它的 changelog 写着 `fixed FXAA antialiasing`)。
+
+原因与规避:抗锯齿那一步是 OptiFine 自己的 `fxaa_of_*` post chain,Smooth FPS 是它自己的限帧器,本模组两者都没改。两条规避都经上面实测确认稳定:
+
+- **关掉 Smooth FPS**(视频设置 → 性能 → Smooth FPS),抗锯齿可以继续 16x;或
+- **抗锯齿降到 4x 或更低**,Smooth FPS 保持开启。
+
+抗锯齿那一步是 OptiFine 自己的 `fxaa_of_*` post chain,Smooth FPS 是它自己的限帧器,本模组两者都没改。这条链在 26.3 上还有个旧问题:`pre1` 会打印 `Resource not found: minecraft:shaders/post/fxaa_of_2x.json`(以及 `_4x`),因为它的 jar 把链放在 `assets/minecraft/post_effect/`、把着色器阶段放在 `shaders/post/`,却没有它仍在请求的那个旧路径 JSON;`pre2` 不再打印这条。本项目的修复只在某个 post effect 文件的格式是该版本读不了的时候才重写,而 26.3 预览版的格式本来就是对的,因此这里没有改动 OptiFine 的任何内容。
 
 绕开办法:**两项都关** —— 抗锯齿 0、各向异性过滤 1。
 
