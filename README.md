@@ -206,8 +206,9 @@ frame limiter; this mod patches neither. Either switch the flicker off at the so
 - **Smooth FPS off** (Video Settings -> Performance -> Smooth FPS), keeping Antialiasing at 16x; or
 - **Antialiasing 4x or lower**, keeping Smooth FPS on.
 
-Both were verified stable in the measurements above. Fullscreen and frame rate made no difference in the
-reporter's earlier tests.
+Both were verified stable in the measurements above, and the reporter confirmed on **2026-12-01** that switching
+Smooth FPS off removes the flicker while Antialiasing stays at 16x. Fullscreen and frame rate made no
+difference in the reporter's earlier tests.
 
 The antialiasing pass is OptiFine's own `fxaa_of_*` post chain and Smooth FPS is its own frame limiter; this
 mod patches neither. One artefact of that chain on 26.3 is worth knowing: `pre1` logged

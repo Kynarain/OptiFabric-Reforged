@@ -203,7 +203,7 @@ Minecraft **26.3** 配 `OptiFine_26.3_HD_U_K3_pre2`(以及它之前的 `pre1`),*
 
 报告者在日常游玩里也复现(2026-11-29;2026-12-01 换 `K3 pre2` 后仍然闪,虽然它的 changelog 写着 `fixed FXAA antialiasing`)。
 
-原因与规避:抗锯齿那一步是 OptiFine 自己的 `fxaa_of_*` post chain,Smooth FPS 是它自己的限帧器,本模组两者都没改。两条规避都经上面实测确认稳定:
+原因与规避:抗锯齿那一步是 OptiFine 自己的 `fxaa_of_*` post chain,Smooth FPS 是它自己的限帧器,本模组两者都没改。两条规避都经上面实测确认稳定;**报告者 2026-12-01 确认:关掉 Smooth FPS 后抗锯齿恢复正常,不再闪**(抗锯齿仍为 16x):
 
 - **关掉 Smooth FPS**(视频设置 → 性能 → Smooth FPS),抗锯齿可以继续 16x;或
 - **抗锯齿降到 4x 或更低**,Smooth FPS 保持开启。
