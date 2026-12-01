@@ -15,7 +15,8 @@
   (7,972,316 B,sha256 `24a8d6047585b46f0d612ad52515b702e8136fe3592bfc081e462512d8016926`);
 - `K3 pre2` 的 changelog(OptiFine 官方,2026-11-30):**`fixed FXAA antialiasing`**、`fixed crashes in SpriteExpander,
   Options, BlockUtils`、`fixed enchanted item glint`,仍然 **`not working: shaders`**;
-- 装 `pre1` 的人会在标题界面看到一次"有更新的构建"提示(本模组按 `Config.VERSION` 比较,不看文件名)。
+- 装 `pre1` 的人会在标题界面看到一次"有更新的构建"提示(本模组按 `Config.VERSION` 比较,不看文件名);
+- **`K3 pre2` 并没有修好 26.3 的 AA/AF 闪屏**:2026-12-01 用 pre2 复测,`AA 16 + AF 1` 仍然是整屏高频闪烁(与 pre1 的矩阵一致);pre2 里消失的只有 `Resource not found: minecraft:shaders/post/fxaa_of_2x.json` 那条警告。已知问题小节因此仍保留,规避办法不变:AA 0 + AF 1。
 
 ## 2.3.0+mc26.3 — 支持 Minecraft 26.3(OptiFine K3 pre1),提示框改成中性标题并加一个"回主菜单"按钮
 

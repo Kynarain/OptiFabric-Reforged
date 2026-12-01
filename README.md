@@ -191,11 +191,13 @@ With a shader pack enabled and a Litematica schematic being rendered, OptiFine l
 
 ### Known issue: high-frequency flicker on 26.3 when antialiasing or anisotropic filtering is on
 
-On Minecraft **26.3** with `OptiFine_26.3_HD_U_K3_pre1`, turning on **either** OptiFine's antialiasing **or**
-its anisotropic filtering produces a fast full-screen flicker. The reporter walked the matrix on 2026-11-29:
-`AA 0 + AF 1` plays normally, and the flicker comes back with `AA 16 + AF 1`, `AA 0 + AF 16`,
-`AA 2 + AF 16` and `AA 4 + AF 16` (partial). Fullscreen and frame rate made no difference. Neither of us could
-measure it from a still frame, so the numbers above are the reporter's, not a capture.
+On Minecraft **26.3** with `OptiFine_26.3_HD_U_K3_pre2` (and `pre1` before it), turning on **either** OptiFine's
+antialiasing **or** its anisotropic filtering produces a fast full-screen flicker. The reporter walked the
+matrix on 2026-11-29: `AA 0 + AF 1` plays normally, and the flicker comes back with `AA 16 + AF 1`,
+`AA 0 + AF 16`, `AA 2 + AF 16` and `AA 4 + AF 16` (partial). Fullscreen and frame rate made no difference.
+Re-tested on **2026-12-01 with `K3 pre2`**, whose changelog claims `fixed FXAA antialiasing`: `AA 16 + AF 1`
+still flickers, so that entry did not remove it. Neither of us could measure it from a still frame, so the
+numbers above are the reporter's, not a capture.
 
 Both switches are OptiFine's own texture path, and this mod does not patch it: the anisotropic filter is
 `net.optifine.util.TextureUtils.applyAnisotropicLevel`, applying `EXTTextureFilterAnisotropic` per texture,
