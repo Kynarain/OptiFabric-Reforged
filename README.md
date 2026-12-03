@@ -1,7 +1,5 @@
 # OptiFabric
 
-# !!!此模组由deepseek编写并验证请小心用于生产环境!!!
-
 在 Fabric Loader 下加载 **OptiFine** 的客户端模组。把 OptiFine 的 jar 和本模组一起放进 `mods/`,启动时 OptiFabric 会用 OptiFine 自带的补丁器给原版客户端打补丁、重建被搬走的 lambda、把 OptiFine 从官方混淆名重映射到 intermediary,并把打过补丁的 Minecraft 类交给 Fabric Loader 的类转换器接管,从而让两者共存。**不包含、也不分发 OptiFine 本体。**
 
 本分支是 **1.20.6 线**的 `main`,发布产物 mod id 是 `optifabric`。同一仓库里 1.20.6 还有一个**替代产物** `optifabric_reforged`(`wip/1.20.6-reforged` 分支),以及更新的 1.21.x / 26.x 线;各线的 jar **不能互相替代**,两个 1.20.6 产物也**只能装一个**。
