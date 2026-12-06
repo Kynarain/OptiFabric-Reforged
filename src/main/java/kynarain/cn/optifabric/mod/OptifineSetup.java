@@ -311,9 +311,13 @@ public class OptifineSetup {
 	 * 26: that repair is gone for the whole obfuscated line (the chain is resolved from post_effect/ on every
 	 *     release since 1.21.3, so deleting OptiFine's copy was the bug), and the FXAA vertex shader of the
 	 *     releases whose post pipeline is attribute-less (1.21.9 / 1.21.10) is rewritten to match it.
+	 * 27: the vanilla-absent overloads are renamed from their descriptor (DropVanillaAbsentOverloadsFix
+	 *     .renamedBase) instead of a fixed name, and the chunk-rebuild call sites follow that name - 26.3's
+	 *     OptiFine build added a List-carrying compile overload whose caller the old fixed name missed
+	 *     (NoSuchMethodError on the first chunk rebuild).
 	 * Every bump is required, not cosmetic: artifacts produced by an older pipeline must not be reused.
 	 */
-	private static final int CACHE_FORMAT = 26;
+	private static final int CACHE_FORMAT = 27;
 
 	/** Reads a class with its stack map frames expanded, so they survive the round trip (see the de-volderfy step). */
 	private static ClassNode readClassWithFrames(ZipFile zip, ZipEntry entry) throws IOException {

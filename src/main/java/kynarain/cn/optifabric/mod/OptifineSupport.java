@@ -15,9 +15,9 @@ import java.util.regex.Pattern;
  * Minecraft release it covers. That is the build the prompt recommends and the one its download button fetches.
  *
  * <p>Nothing here is invented. {@code https://optifine.net/downloads} is the only source, last read on
- * 2026-12-01:
+ * 2026-12-07:
  * <ul>
- *   <li><b>26.3</b> has <em>preview only</em> ("Preview versions": {@code OptiFine HD U K3 pre2}, 30.11.2026, and
+ *   <li><b>26.3</b> has <em>preview only</em> ("Preview versions": {@code OptiFine HD U K3 pre3}, 06.12.2026, {@code pre2} (30.11.2026) and
  *       {@code pre1} before it from 26.11.2026) and an <em>empty</em> main table; its own changelog says
  *       {@code not working: shaders} outright, which is what the {@code NOTE_NO_SHADERS} on its row records;</li>
  *   <li><b>26.2</b> is in the same state: {@code pre1} (22.09.2026) was its first preview and {@code pre5} is the
@@ -77,7 +77,7 @@ public final class OptifineSupport {
 			//
 			// The prompt only ever names a *preview* that is older than this row: a final build the user already
 			// has is a proper release, so a newer final - or a final at all - is not worth interrupting them for.
-			new Build("26.3", "HD_U_K3", "pre2", "preview_OptiFine_26.3_HD_U_K3_pre2.jar", NOTE_NO_SHADERS),
+			new Build("26.3", "HD_U_K3", "pre3", "preview_OptiFine_26.3_HD_U_K3_pre3.jar", NOTE_NO_SHADERS),
 			new Build("26.2", "HD_U_K2", "pre5", "preview_OptiFine_26.2_HD_U_K2_pre5.jar", NOTE_NO_SHADERS),
 			new Build("26.1.2", "HD_U_K1", "pre2", "preview_OptiFine_26.1.2_HD_U_K1_pre2.jar", null));
 

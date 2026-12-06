@@ -2,8 +2,29 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.1`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.2`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.3.2+mc26.3 — 26.3 的推荐 OptiFine 构建换成 `K3 pre3`
+
+**一句话:** OptiFine 在 2026-12-06 放出 26.3 的第三个预览 `K3 pre3`,本版把它记成 26.3 的推荐构建;补丁器行为没动。
+
+**版本号**:patch(`2.3.1` → `2.3.2`)—— 同一个 Minecraft 版本只换推荐 OptiFine 构建。
+
+- 支持表(`OptifineSupport`)里 26.3 那一行改为 `HD_U_K3 pre3` / `preview_OptiFine_26.3_HD_U_K3_pre3.jar`
+  (8,084,383 B,sha256 `47707b6c8ed7272f55d4ff29ff6c16a1be025ac4b558bce40f1b5324fd2e987c`);
+- `K3 pre3` 的 changelog(OptiFine 官方,2026-12-06)新增了 **`compatible with NeoForge #118`**;
+  仍然 `not working: shaders`,并且现在**还多了一条 `some CEM models`**(自定义实体模型,OptiFine 侧的新限制,
+  不是本模组的回归);
+- 装 `pre2`/`pre1` 的人会在标题界面看到一次"有更新的构建"提示(按 `Config.VERSION` 比较,不看文件名);
+- **顺带修掉 pre3 带来的一个崩溃**:`pre3` 的 `SectionCompiler` 比 `pre2` 多了一个带 `List` 的 `compile` 重载。
+  本模组会把"vanilla 里没有的重载"改名让开(Mixin 按名字找目标),旧实现用**固定名字** `optifabric$compile`,
+  三个重载撞名后只有第一个拿到这个名字,区块重建调用的那个变成了 `optifabric$compile$N`,而调用点重定向只认
+  7 参描述符 —— 结果是进入世界后第一次区块重建就 `NoSuchMethodError`。现在改名**按描述符生成**
+  (`optifabric$compile$<hash>`),调用点用同一个函数算出目标名,并补上 8 参(`…III,List`)重定向;
+  `CACHE_FORMAT` 也从 26 升到 27,旧缓存不会混进来。
+- 实测(pre3 + 本版):`Prepared 581 patched classes (0 skipped, 0 failed)`、`verified OK: 581`、`ASM verifier problems: 0`;
+  日志里 `Moved 1 call(s) … CompileTask → optifabric$compile$ee820fd6(…III,List)`;标题界面连续 60 秒稳定、无崩溃报告。
 
 ## 2.3.1+mc26.3 — 26.3 的推荐 OptiFine 构建换成 `K3 pre2`
 

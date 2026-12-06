@@ -17,7 +17,7 @@ Load **OptiFine** under **Fabric Loader**: put OptiFine's jar next to this mod a
 
 This is the **26.x line** and covers **Minecraft 26.3** (current), **Minecraft 26.2** and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
 
-**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.1`
+**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.2`
 
 ## 📦 Installation
 
@@ -35,7 +35,7 @@ This line is called **Reforged** because it carries **its own mod id** (`optifab
 
 | Minecraft | jar | OptiFine build | Java | State |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.3.1+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre2.jar` | 25 | ✅ verified in game (2026-11-29: title screen + one world, 579 classes patched; 2026-11-30: OptiFine's video settings screen opens; **no shaders** and **AA/AF flicker** — see below) |
+| 26.3 | `OptiFabric-Reforged-2.3.2+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre3.jar` | 25 | ✅ verified in game (2026-11-29: title screen + one world, 579 classes patched; 2026-11-30: OptiFine's video settings screen opens; **no shaders** and **AA/AF flicker** — see below) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ verified in game on **K2_pre4** (2026-10-17, one world, about 17 s; **no shaders** — see below) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ verified in game |
 
@@ -47,7 +47,7 @@ This is the same list the mod itself carries and `release\notes\mc<MC>.md` state
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
-| `2.3.1+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre2.jar` | preview (no final exists) | `24A8D604` | 7972316 |
+| `2.3.2+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre3.jar` | preview (no final exists) | `47707B6C` | 8084383 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 

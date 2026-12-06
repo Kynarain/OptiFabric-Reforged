@@ -107,7 +107,7 @@ public class DropVanillaAbsentOverloadsFix implements ClassFixer {
 				}
 
 				String was = candidate.name + candidate.desc;
-				String renamed = uniqueName(optifine, "optifabric$" + candidate.name);
+				String renamed = uniqueName(optifine, renamedBase(candidate.name, candidate.desc));
 				rename(optifine, candidate, renamed);
 				System.out.println("[OptiFabric] Renamed " + optifine.name + '.' + was
 						+ " to " + renamed + " (OptiFine's own overload with no vanilla counterpart; it is still called,"
@@ -117,6 +117,17 @@ public class DropVanillaAbsentOverloadsFix implements ClassFixer {
 						+ " - see the CallSiteRedirectFix registered on the class that calls it");
 			}
 		}
+	}
+
+		/**
+	 * The name a vanilla-absent overload is renamed to: derived from the descriptor, not from the order the
+	 * candidates happen to have, so a caller in another class can compute the same string without waiting for
+	 * this class to be processed first. 26.3 needed exactly that - its OptiFine build has three compile
+	 * overloads the game does not declare, the chunk-rebuild caller uses the newest one, and the old fixed name
+	 * ("optifabric$compile") pointed at a different overload than the one being called.
+	 */
+	public static String renamedBase(String name, String desc) {
+		return "optifabric$" + name + '$' + Integer.toHexString(desc.hashCode());
 	}
 
 	private static String uniqueName(ClassNode owner, String base) {

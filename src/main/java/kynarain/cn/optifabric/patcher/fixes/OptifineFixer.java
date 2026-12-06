@@ -144,6 +144,14 @@ public class OptifineFixer {
 		registerFix("net/minecraft/client/gui/render/GuiRenderer$Draw",
 				new AddInterfaceFix("net/minecraft/client/gui/render/GuiRenderer$Draw"));
 
+		//The two OptiFine-only compile descriptors the chunk-rebuild path calls. 26.3 added the second one (the
+		//game has no List variant of OptiFine's own overload), and its caller uses it, so both have to be
+		//redirected. Their renamed names come from the descriptor (DropVanillaAbsentOverloadsFix.renamedBase),
+		//because 26.3 renames three overloads at once and a fixed name would point at the wrong one.
+		String scCompile7 = "(Lnet/minecraft/core/SectionPos;Lnet/optifine/override/ChunkCacheOF;Lcom/mojang/blaze3d/vertex/VertexSorting;"
+				+ "Lnet/minecraft/client/renderer/SectionBufferBuilderPack;III)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;";
+		String scCompile8 = "(Lnet/minecraft/core/SectionPos;Lnet/optifine/override/ChunkCacheOF;Lcom/mojang/blaze3d/vertex/VertexSorting;"
+				+ "Lnet/minecraft/client/renderer/SectionBufferBuilderPack;IIILjava/util/List;)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;";
 		//net/minecraft/client/renderer/chunk/SectionCompiler (fabric-renderer-api-v1 SectionCompilerMixin)
 		//Two of its handlers inject into the compile loop: one wraps ModelBlockRenderer.tesselateBlock, the other
 		//sits before BlockPos.betweenClosed. Neither call survives in OptiFine's recompiled body. The vanilla body
@@ -162,7 +170,7 @@ public class OptifineFixer {
 				new CallSiteRedirectFix("net/minecraft/client/renderer/chunk/SectionCompiler", "compile",
 						"(Lnet/minecraft/core/SectionPos;Lnet/optifine/override/ChunkCacheOF;Lcom/mojang/blaze3d/vertex/VertexSorting;"
 								+ "Lnet/minecraft/client/renderer/SectionBufferBuilderPack;III)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;",
-						"optifabric$compile",
+						DropVanillaAbsentOverloadsFix.renamedBase("compile", scCompile7),
 						"OptiFine's compile overload was renamed so the mixin's descriptor-less name is unambiguous again"));
 
 		//...and 26.2's caller of the same method. The class is the same code under a new name: Mojang renamed
@@ -180,8 +188,20 @@ public class OptifineFixer {
 				new CallSiteRedirectFix("net/minecraft/client/renderer/chunk/SectionCompiler", "compile",
 						"(Lnet/minecraft/core/SectionPos;Lnet/optifine/override/ChunkCacheOF;Lcom/mojang/blaze3d/vertex/VertexSorting;"
 								+ "Lnet/minecraft/client/renderer/SectionBufferBuilderPack;III)Lnet/minecraft/client/renderer/chunk/SectionCompiler$Results;",
-						"optifabric$compile",
+						DropVanillaAbsentOverloadsFix.renamedBase("compile", scCompile7),
 						"26.2 renamed the chunk rebuild task class, so its call to OptiFine's renamed compile has to follow too"));
+		//...and 26.3's caller, which reaches OptiFine's List-carrying compile overload instead. Renaming three
+		//overloads in pre3 made the fixed name collide, and the caller kept pointing at a method that no longer
+		//exists under that name: NoSuchMethodError on the first chunk rebuild. Both names come from the
+		//descriptor, so they cannot drift apart from the rename again.
+		registerFix("net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask",
+				new CallSiteRedirectFix("net/minecraft/client/renderer/chunk/SectionCompiler", "compile", scCompile8,
+						DropVanillaAbsentOverloadsFix.renamedBase("compile", scCompile8),
+						"26.3's chunk rebuild task calls OptiFine's List-carrying compile overload"));
+		registerFix("net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$RebuildTask",
+				new CallSiteRedirectFix("net/minecraft/client/renderer/chunk/SectionCompiler", "compile", scCompile8,
+						DropVanillaAbsentOverloadsFix.renamedBase("compile", scCompile8),
+						"26.1.x's version of the same caller (absent target on 26.3, kept for the line)"));
 
 		//Fabric's FRAPI hook for terrain models injects into the vanilla loop (at BlockPos.betweenClosed) and
 		//redirects the block tesselation call in it. OptiFine's own overload has no such loop, so that hook now
