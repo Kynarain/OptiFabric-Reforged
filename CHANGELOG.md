@@ -24,7 +24,7 @@
   (`optifabric$compile$<hash>`),调用点用同一个函数算出目标名,并补上 8 参(`…III,List`)重定向;
   `CACHE_FORMAT` 也从 26 升到 27,旧缓存不会混进来。
 - 实测(pre3 + 本版):`Prepared 581 patched classes (0 skipped, 0 failed)`、`verified OK: 581`、`ASM verifier problems: 0`;
-  日志里 `Moved 1 call(s) … CompileTask → optifabric$compile$ee820fd6(…III,List)`;标题界面连续 60 秒稳定、无崩溃报告。
+  日志里 `Moved 1 call(s) … CompileTask → optifabric$compile$ee820fd6(…III,List)`;标题界面连续 60 秒稳定、无崩溃报告,**2026-12-07 实机进世界正常(报告者确认)**。
 
 ## 2.3.1+mc26.3 — 26.3 的推荐 OptiFine 构建换成 `K3 pre2`
 
