@@ -2,8 +2,22 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.2`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.3`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.3.3+mc26.3 — 26.3 的推荐构建换成 `K3 pre4`,**光影在 26.3 上可用了**
+
+**一句话:** OptiFine 2026-12-08 放出 `K3 pre4`,它的 changelog 里有 **`fixed shaders`** —— 这是 26.3 上第一次光影能加载。
+本版把它记成 26.3 的推荐构建,并**去掉 26.3 那行的"不能加载光影"标记**(因此 26.3 上不再弹那份提示;装 `pre1`–`pre3` 的人仍会看到)。
+
+**版本号**:patch(`2.3.2` → `2.3.3`)—— 同一个 Minecraft 版本换推荐 OptiFine 构建。
+
+- 支持表(`OptifineSupport`)26.3 行改为 `HD_U_K3 pre4` / `preview_OptiFine_26.3_HD_U_K3_pre4.jar`
+  (8,085,598 B,sha256 `175d6b76f75ecdcd7c48837e2e2f3d17501a7ff27a950e21c1f2ecd38a175402`),**note 由 `no-shaders` 改为空**;
+- `K3 pre4` 的 changelog(2026-12-08):**`fixed shaders`**、`fixed custom screenshot size (#8168)`、
+  `fixed Sun/Moon setting turning off the stars (#8169)`、`fixed enchanted item glint`、`fixed crashes in SpriteExpander,
+  Options, BlockUtils`、`fixed FXAA antialiasing` 等;仍然 **`not working: some CEM models`**(部分自定义实体模型不生效);
+- 光影在 26.3 上是否稳定(以及 AA16x + Smooth FPS 那条是否也一起好了)以实机为准:本版只做"推荐构建 + 去掉过时的提示"。
 
 ## 2.3.2+mc26.3 — 26.3 的推荐 OptiFine 构建换成 `K3 pre3`
 

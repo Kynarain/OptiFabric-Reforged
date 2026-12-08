@@ -17,7 +17,7 @@ Load **OptiFine** under **Fabric Loader**: put OptiFine's jar next to this mod a
 
 This is the **26.x line** and covers **Minecraft 26.3** (current), **Minecraft 26.2** and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
 
-**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.2`
+**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.3`
 
 ## 📦 Installation
 
@@ -35,7 +35,7 @@ This line is called **Reforged** because it carries **its own mod id** (`optifab
 
 | Minecraft | jar | OptiFine build | Java | State |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.3.2+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre3.jar` | 25 | ✅ verified in game (**2026-12-07: `K3 pre3` + 2.3.2, world entered, 581 classes patched**; earlier: title screen on 2026-11-29, OptiFine's video settings screen on 2026-11-30; **no shaders**, and AA 16x flickers unless Smooth FPS is off — see below) |
+| 26.3 | `OptiFabric-Reforged-2.3.3+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre4.jar` | 25 | ✅ verified in game (**2026-12-09: `K3 pre4` + 2.3.3 — 581 classes patched, world, and a shader pack actually loads: `[Shaders] Loaded shaderpack: ComplementaryReimagined_r5.9.1.zip`**; earlier: `pre3` world on 2026-12-07, OptiFine's video settings screen on 2026-11-30. AA 16x still flickers unless Smooth FPS is off, and antialiasing has to be off while shaders are on — see below) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ verified in game on **K2_pre4** (2026-10-17, one world, about 17 s; **no shaders** — see below) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ verified in game |
 
@@ -47,7 +47,7 @@ This is the same list the mod itself carries and `release\notes\mc<MC>.md` state
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
-| `2.3.2+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre3.jar` | preview (no final exists) | `47707B6C` | 8084383 |
+| `2.3.3+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre4.jar` | preview (no final exists) | `175D6B76` | 8085598 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
@@ -57,7 +57,7 @@ The **SHA-256** column carries the first eight hex digits of the file, and **Byt
 
 On **26.2**, selecting a shader pack in OptiFine **does nothing** with this OptiFine build: the game keeps rendering without it. It is not a crash and not this mod's doing — that build does not load shader packs on this Minecraft version. Since **2.2.7** the mod says so in the same title-screen dialog as soon as it sees that build installed. **26.1.2 is not affected.**
 
-**26.3 behaves the same way, and OptiFine's own changelog says so** (K3 pre1: `not working: shaders`). The dialog on 26.3 uses the neutral heading `OptiFabric: this OptiFine build cannot load shaders` and carries a `Continue to main menu` button. Separately, on 26.3 turning **either antialiasing or anisotropic filtering on** makes the whole screen flicker at high frequency — with both off it plays normally; see the known issue below.
+**26.3 stopped behaving that way in `K3 pre4` (08.12.2026):** shaders are fixed there (`fixed shaders` in its changelog), so the 26.3 row carries no shader note any more and no notice shows for `pre4`. What `pre4` still lists as broken is `some CEM models` — part of the custom entity models do not apply. An installed `pre1`-`pre3` still gets the shader notice. Separately, on 26.3 turning **either antialiasing or anisotropic filtering on** makes the whole screen flicker at high frequency — with both off it plays normally; see the known issue below.
 
 | | |
 |---|---|
