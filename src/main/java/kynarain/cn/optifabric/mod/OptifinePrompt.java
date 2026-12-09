@@ -46,9 +46,7 @@ public final class OptifinePrompt {
 		 * Reported once per build, because there is nothing for the user to update to - the advice is to play without
 		 * shaders on that Minecraft version.
 		 */
-		NO_SHADERS,
-		/** The newest build loads shader packs but renders them wrongly on this Minecraft version. */
-		BROKEN_SHADERS
+		NO_SHADERS
 	}
 
 	private OptifinePrompt() {
@@ -66,13 +64,6 @@ public final class OptifinePrompt {
 		if (OptifineSupport.NOTE_NO_SHADERS.equals(expected.note)
 				&& OptifineSupport.order(installedBuild, expected) == OptifineSupport.Order.SAME) {
 			return Mode.NO_SHADERS;
-		}
-
-		//A pack does load on this build, but the world renders with blocks missing/transparent - same advice ("keep
-		//shaders off"), different reason: OptiFine's render path on this Minecraft version, not a cancelled load.
-		if (OptifineSupport.NOTE_BROKEN_SHADERS.equals(expected.note)
-				&& OptifineSupport.order(installedBuild, expected) == OptifineSupport.Order.SAME) {
-			return Mode.BROKEN_SHADERS;
 		}
 
 		return OptifineSupport.order(installedBuild, expected) == OptifineSupport.Order.OLDER
@@ -116,21 +107,6 @@ public final class OptifinePrompt {
 					+ " without it.\n\nThis mod cannot add that back - OptiFabric repairs what OptiFine's recompile"
 					+ " changed, and there is no shader path here to repair.\n\nPlay Minecraft %s without shaders, or"
 					+ " use a Minecraft version whose OptiFine build loads them.", expected.file, expected.mc);
-			acknowledge(OptifineVersion.version);
-
-			return;
-		}
-
-		if (mode == Mode.BROKEN_SHADERS) {
-			System.out.println("[OptiFabric] OptiFine " + OptifineVersion.version + " loads shader packs on Minecraft "
-					+ expected.mc + ", but renders them wrongly (blocks missing/transparent); keep shaders off - notice shown"
-					+ " once per build (remembered in config/" + ACK_FILE + ")");
-			OptifabricError.setNoticeHeading("OptiFabric: shaders render wrongly on this OptiFine build");
-			OptifabricError.setNotice("The newest OptiFine build for this Minecraft version loads shader packs, but"
-					+ " renders them wrongly on %s: with a real pack selected the world shows blocks missing or"
-					+ " transparent (measured with Complementary r5.9.1 on %s).\n\nThis is OptiFine's render path on this"
-					+ " Minecraft version, not something this mod can repair.\n\nKeep shaders off on %s for now.",
-					expected.file, expected.mc, expected.mc);
 			acknowledge(OptifineVersion.version);
 
 			return;

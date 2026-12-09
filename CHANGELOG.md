@@ -2,10 +2,28 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.5`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.6`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
 
-## 2.3.5+mc26.3 — 更正:26.3 的光影"能加载但渲染是坏的",并加一条提示
+## 2.3.6+mc26.3 — 26.3 的推荐构建换成 `K3 pre6`,**光影在 26.3 上真的能用了**
+
+**一句话:** OptiFine `K3 pre6`(09.12.2026)修掉了上一条记录的"光影能加载但方块透明":`fixed shaders terrain with render regions`
+(#8193)、`fixed shader quality setting`(#8195),并且它的 changelog **不再有 `not working` 行**。本版把它记成 26.3 的推荐构建,
+**删掉 `NOTE_BROKEN_SHADERS` 与那条"光影渲染错误"的提示**(不再适用)。
+
+**版本号**:patch(`2.3.5` → `2.3.6`)。
+
+- 支持表 26.3 行改为 `HD_U_K3 pre6` / `preview_OptiFine_26.3_HD_U_K3_pre6.jar`
+  (8,089,456 B,sha256 `ed324530a1efcd9b78a80ff692f02cf03a764c0e5b4533d9889387010edb28c8`),note 恢复为空;
+- `pre6` 的 changelog(09.12.2026):`fixed shader quality setting (#8195)`、**`fixed shaders terrain with render regions (#8193)`**、
+  `fixed CIT offhand check`、`fixed crash in ConnectedParser`、**`fixed CEM baby models`**、`fixed crash in shaders chat message`,
+  以及 `pre5` 那批(区块重建竞态、光影崩溃等);`compatible with NeoForge #119`;**没有 `not working` 行**;
+- **实测(2026-12-10,pre6 + 本版)**:`Prepared 581 patched classes (0 skipped, 0 failed)`,进世界(`Time elapsed: 1155 ms`),
+  `[Shaders] Loaded shaderpack: ComplementaryReimagined_r5.9.1.zip`,画面正常(地形/水面/天空都渲染,无方块缺失/透明),
+  连续 90 秒无崩溃;标题界面无提示弹窗。截图:`I:\mods\OptiFabric-workspace\pre6-world.png`。
+- 源码上删除了 2.3.5 为这条问题加的 `NOTE_BROKEN_SHADERS`、`OptifinePrompt.Mode.BROKEN_SHADERS` 分支与提示标题机制(已无用途)。
+
+## 2.3.5+mc26.3 — 更正:26.3 的光影"能加载但渲染是坏的",并加一条提示(2.3.6 起已由 `pre6` 修复)
 
 **一句话:** 2.3.3/2.3.4 的说明写的是"26.3 光影可用了",那是只看了 `[Shaders] Loaded shaderpack` 这一行。2026-12-09 用
 Complementary r5.9.1 实测:包确实加载,但**画面里的方块缺失/变透明**,与 26.2 上强行加载光影时同一个症状。本版更正这条结论,

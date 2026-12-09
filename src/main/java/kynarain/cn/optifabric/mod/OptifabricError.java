@@ -11,7 +11,6 @@ public class OptifabricError {
 	private static String error;
 	private static String stack;
 	private static boolean notice;
-	private static String noticeHeading;
 
 	public static boolean hasError() {
 		return error != null;
@@ -46,15 +45,6 @@ public class OptifabricError {
 	 * A message that is not a failure: the mod started and works, but the OptiFine build in use cannot do
 	 * something. The title screen renders it with a neutral heading and no trace behind it.
 	 */
-	/** The heading a notice is shown with; null means the default one for the notice kinds that set none. */
-	public static String getNoticeHeading() {
-		return noticeHeading;
-	}
-
-	public static void setNoticeHeading(String heading) {
-		noticeHeading = heading;
-	}
-
 	public static void setNotice(String error, Object... args) {
 		OptifabricError.error = String.format(error, args);
 		notice = true;

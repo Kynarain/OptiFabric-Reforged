@@ -119,9 +119,8 @@ public abstract class MixinTitleScreen extends Screen {
 		//gets a neutral heading instead of the red "error loading" one, which used to make the no-shaders notice
 		//read as if OptiFabric had failed to load.
 		boolean notice = OptifabricError.isNotice();
-		String noticeHeading = OptifabricError.getNoticeHeading();
 		Component heading = notice
-				? Component.literal(noticeHeading != null ? noticeHeading : "OptiFabric: this OptiFine build cannot load shaders").withStyle(ChatFormatting.YELLOW)
+				? Component.literal("OptiFabric: this OptiFine build cannot load shaders").withStyle(ChatFormatting.YELLOW)
 				: Component.literal("There was an error loading OptiFabric!").withStyle(ChatFormatting.RED);
 
 		minecraft.setScreenAndShow(new OptifabricNoticeScreen(heading, Component.literal(OptifabricError.getError()),

@@ -17,7 +17,7 @@ Load **OptiFine** under **Fabric Loader**: put OptiFine's jar next to this mod a
 
 This is the **26.x line** and covers **Minecraft 26.3** (current), **Minecraft 26.2** and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
 
-**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.5`
+**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.6`
 
 > **Branches:** this line lives on `26.x`; there is also one pinned branch per Minecraft version — see [`BRANCHES.md`](BRANCHES.md).
 
@@ -37,7 +37,7 @@ This line is called **Reforged** because it carries **its own mod id** (`optifab
 
 | Minecraft | jar | OptiFine build | Java | State |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.3.5+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre5.jar` | 25 | ✅ verified in game (**2026-12-09/10: `K3 pre5` + 2.3.4 — world entered; a shader pack loads but renders blocks missing/transparent, so shaders stay off; `K3 pre4` + 2.3.3 — 581 classes patched, world, and a shader pack actually loads: `[Shaders] Loaded shaderpack: ComplementaryReimagined_r5.9.1.zip`**; earlier: `pre3` world on 2026-12-07, OptiFine's video settings screen on 2026-11-30. AA 16x still flickers unless Smooth FPS is off, and antialiasing has to be off while shaders are on — see below) |
+| 26.3 | `OptiFabric-Reforged-2.3.6+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre6.jar` | 25 | ✅ verified in game (**2026-12-10: `K3 pre6` + 2.3.6 - 581 classes patched, world entered, Complementary r5.9.1 loads and renders normally, no crash report**; earlier: `pre5` world + pack load but broken frames on 2026-12-09, `pre3` world on 2026-12-07. AA 16x still flickers unless Smooth FPS is off; antialiasing must be off while shaders are on - see below) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ verified in game on **K2_pre4** (2026-10-17, one world, about 17 s; **no shaders** — see below) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ verified in game |
 
@@ -49,7 +49,7 @@ This is the same list the mod itself carries and `release\notes\mc<MC>.md` state
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
-| `2.3.5+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre5.jar` | preview (no final exists) | `879398C6` | 8084985 |
+| `2.3.6+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre6.jar` | preview (no final exists) | `ED324530` | 8089456 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
@@ -59,7 +59,7 @@ The **SHA-256** column carries the first eight hex digits of the file, and **Byt
 
 On **26.2**, selecting a shader pack in OptiFine **does nothing** with this OptiFine build: the game keeps rendering without it. It is not a crash and not this mod's doing — that build does not load shader packs on this Minecraft version. Since **2.2.7** the mod says so in the same title-screen dialog as soon as it sees that build installed. **26.1.2 is not affected.**
 
-**26.3 is different, and not in a good way:** `K3 pre4` does load the pack, but the frame it renders is wrong. Measured on 2026-12-09 with Complementary r5.9.1: `[Shaders] Loaded shaderpack: …` appears, and then the world renders with **blocks missing or transparent** — the same symptom that made forcing a pack on 26.2 pointless. Shaders are therefore **not usable on 26.3**; the mod shows a notice saying so, and `K3 pre5` still lists `some CEM models` as broken. Five packs were tried on 2026-12-09: **BSL v8.2.04** and **Complementary r5.9.1** load and render wrongly, **Chocapic13 V9.1 Extreme**, **photon v1.2a** and **Sildur's Vibrant v2.01 Extreme** are rejected outright (`No shaderpack loaded`) — it is the shader path on 26.3, not one pack. Separately, on 26.3 turning **either antialiasing or anisotropic filtering on** makes the whole screen flicker at high frequency — with both off it plays normally; see the known issue below.
+**26.3 shaders work again since `K3 pre6` (09.12.2026):** its changelog fixes `shaders terrain with render regions` (#8193) and `shader quality setting` (#8195). Measured on 2026-12-10 with Complementary r5.9.1 and this version: the pack loads (`[Shaders] Loaded shaderpack: …`) and the world renders normally - no missing or transparent blocks, no crash report, `Prepared 581 patched classes`. OptiFine's `pre6` changelog no longer carries a `not working` line at all (it lists `fixed CEM baby models`). Antialiasing still has to be **off** while shaders are on, and the AA 16x / Smooth FPS flicker below is unchanged.
 
 | | |
 |---|---|
