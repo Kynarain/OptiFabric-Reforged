@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * <ul>
  *   <li><b>26.3</b> has <em>preview only</em> ("Preview versions": {@code OptiFine HD U K3 pre5}, 08.12.2026 (pre4 same day), {@code pre3} (06.12.2026) and {@code pre2} (30.11.2026) and
  *       {@code pre1} before it from 26.11.2026) and an <em>empty</em> main table; its own changelog (pre4) lists
- *       {@code not working: some CEM models} only - shaders were fixed in pre4, so this row carries no note;</li>
+ *       {@code not working: some CEM models} only. Shader packs do load ("fixed shaders" in pre4), but a real pack renders with blocks missing/transparent on 26.3, so the row carries {@code NOTE_BROKEN_SHADERS};
  *   <li><b>26.2</b> is in the same state: {@code pre1} (22.09.2026) was its first preview and {@code pre5} is the
  *       newest one, with an empty main table, so the newest final build for 26.2 does not exist and the newest
  *       preview is what this row names;</li>
@@ -67,6 +67,8 @@ public final class OptifineSupport {
 
 	/** Shown for a release whose OptiFine build cannot load shader packs at all. */
 	public static final String NOTE_NO_SHADERS = "no-shaders";
+	/** The build loads shader packs but renders them wrongly on this Minecraft version (blocks come out transparent). */
+	public static final String NOTE_BROKEN_SHADERS = "broken-shaders";
 
 	private static final List<Build> BUILDS = List.of(
 			// One row per Minecraft release this line covers: the build the prompt recommends and names the
@@ -77,7 +79,7 @@ public final class OptifineSupport {
 			//
 			// The prompt only ever names a *preview* that is older than this row: a final build the user already
 			// has is a proper release, so a newer final - or a final at all - is not worth interrupting them for.
-			new Build("26.3", "HD_U_K3", "pre5", "preview_OptiFine_26.3_HD_U_K3_pre5.jar", null),
+			new Build("26.3", "HD_U_K3", "pre5", "preview_OptiFine_26.3_HD_U_K3_pre5.jar", NOTE_BROKEN_SHADERS),
 			new Build("26.2", "HD_U_K2", "pre5", "preview_OptiFine_26.2_HD_U_K2_pre5.jar", NOTE_NO_SHADERS),
 			new Build("26.1.2", "HD_U_K1", "pre2", "preview_OptiFine_26.1.2_HD_U_K1_pre2.jar", null));
 
