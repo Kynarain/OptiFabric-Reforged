@@ -12,6 +12,7 @@ name: checks
 
 on:
   push:
+    branches: [1.21.x]
   pull_request:
   workflow_dispatch:
 
