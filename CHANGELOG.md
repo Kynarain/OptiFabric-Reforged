@@ -2,8 +2,24 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.3`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.4`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.3.4+mc26.3 — 26.3 的推荐构建换成 `K3 pre5`(光影的稳定性修复)
+
+**一句话:** OptiFine 在 `K3 pre4` 之后又出了 `pre5`,本版把它记成 26.3 的推荐构建。`pre5` 的 changelog 里全是**光影与渲染相关的
+崩溃/竞态修复**,没有新增"不可用"项(仍然只有 `some CEM models`)。
+
+**版本号**:patch(`2.3.3` → `2.3.4`)—— 同一个 Minecraft 版本换推荐 OptiFine 构建。
+
+- 支持表 26.3 行改为 `HD_U_K3 pre5` / `preview_OptiFine_26.3_HD_U_K3_pre5.jar`
+  (8,084,985 B,sha256 `879398c604db01c64dfed97b5276b386d68463cb1f6b9d2d4ede248fc49944f3`),仍然不带 note(光影从 `pre4` 起已修复);
+- `pre5` 的 changelog(官网,08.12.2026):**`fixed race condition in SectionRenderDispatcher`**、
+  `fixed crash in render pass while handling out of memory`、`fixed crash in shaders normal/specular animations`、
+  `fixed crash with shaders in The End`,以及 `pre4` 那批(`fixed shaders`、`fixed FXAA antialiasing`、`#8168`、`#8169` 等);
+- 仍然 **`not working: some CEM models`**;
+- **实测**(2026-12-09/10):`2.3.4 + pre5` 进世界、光影包 `ComplementaryReimagined_r5.9.1.zip` 成功加载
+  (`[Shaders] Loaded shaderpack: …`),连续运行 95 秒无崩溃,截图见仓库外证据;`Prepared 581 patched classes (0 skipped, 0 failed)`。
 
 ## 2.3.3+mc26.3 — 26.3 的推荐构建换成 `K3 pre4`,**光影在 26.3 上可用了**
 
