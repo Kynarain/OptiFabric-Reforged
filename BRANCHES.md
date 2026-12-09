@@ -1,4 +1,4 @@
-﻿# Branches: one per Minecraft version
+# Branches: one per Minecraft version
 
 This repository keeps the source of truth for each release line on its line branch, plus one pinned branch per
 Minecraft version. A pinned branch is the line branch with `minecraft_version` in `gradle.properties` and the release
@@ -18,3 +18,7 @@ Tags carry the version (`v<version>+mc<mc>`), so all ten share the same `mod_ver
 Those live on the same repository: `26.x` (26.1.2 / 26.2 / 26.3, with pinned `26.1.2`, `26.2`, `26.3`), `main` and
 `wip/1.20.6-reforged` (with pinned `1.20.6`, `1.20.6-reforged`). `store/*` and `convenience/*` are release snapshots
 kept on purpose.
+
+## CI
+
+The checks workflow runs its gates on **pushes to the line branches only** (26.x, 1.21.x). A pinned branch is a build snapshot: its content is verified locally (see the build results in the release notes) and pushing to it does not spend CI minutes on the line's whole version matrix.
