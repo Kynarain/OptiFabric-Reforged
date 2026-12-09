@@ -40,3 +40,7 @@ without fighting over one tag.
 
 `store/*` and `convenience/*` are the per-release snapshots the release checklist pushes (see
 `release/MANUAL_RELEASE.md` and `docs/DOWNLOAD_INTEGRITY.md`); they are deliberately kept, not branches to work on.
+
+## CI
+
+The checks workflow runs its gates on **pushes to the line branches only** (26.x, 1.21.x). A pinned branch is a build snapshot: its content is verified locally (see the build results in the release notes) and pushing to it does not spend CI minutes on the line's whole version matrix.
