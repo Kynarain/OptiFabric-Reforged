@@ -17,7 +17,9 @@
 
 本分支是 **26.x 线**,对应 **Minecraft 26.3**(当前)、**Minecraft 26.2** 与 **Minecraft 26.1.2**。1.21.x 线(Minecraft 1.21 – 1.21.11)在 [`1.21.x` 分支](../../tree/1.21.x)上独立开发,不同线的 jar **不能互相替代**。
 
-**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.3.9`
+**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.3.9`
+
+> **分支范围:**本分支固定为 **Minecraft 26.3**(构建目标、发布配置与 tag 都是这一版);这条线的多版本源码在 `26.x` 分支。
 
 > **分支:**本线在 `26.x`;另外每个 Minecraft 版本都有一个固定的分支,见 [`BRANCHES.md`](BRANCHES.md)。
 
