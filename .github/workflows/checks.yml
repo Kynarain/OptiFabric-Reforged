@@ -49,17 +49,57 @@ jobs:
       - name: Support table cross-check
         shell: pwsh
         run: ./release/version.ps1 -CheckSupport
+  # The matrix is read from release/publish.ps1 through tools/versions.ps1: the default target in
+  # gradle.properties and every other release are built, without a second copy of the list to drift away.
 
-# No build job on this line yet. It would need the Java version and the build switch this line uses, and
-# neither has been exercised on a runner - a job that is red for the wrong reason is worse than no job.
+  branch-drift:
+    name: branch drift
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shared files must match across the lines
+        shell: pwsh
+        run: ./tools/check-branch-drift.ps1
+
+  reproducible:
+    name: reproducible jar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build twice and compare the SHA-256
+        shell: pwsh
+        run: ./tools/check-reproducible.ps1
+
+  versions:
+    name: release targets
+    runs-on: windows-latest
+    outputs:
+      list: ${{ steps.v.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the targets from release/publish.ps1
+        id: v
+        shell: pwsh
+        run: |
+          $list = ./tools/versions.ps1 -Json
+          "list=$list" >> $env:GITHUB_OUTPUT
 
   build:
     name: build (${{ matrix.mc }})
+    needs: versions
     runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
-        mc: ['26.2', '26.1.2']
+        mc: ${{ fromJSON(needs.versions.outputs.list) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -71,3 +111,5 @@ jobs:
       - name: Build
         shell: pwsh
         run: ./gradlew build "-Pminecraft_version=${{ matrix.mc }}" --console=plain
+
+

@@ -65,5 +65,6 @@ lands in `build/libs/`.
 | `26.2` | `OptiFabric-Reforged-2.2.13+mc26.2.jar`, 190,288 B |
 | `26.1.2` | `OptiFabric-Reforged-2.2.13+mc26.1.2.jar`, 190,291 B |
 
-Byte-for-byte identity is not promised - Gradle writes timestamps into the jar - but the version string, class set and
-size are stable, which is what `release/version.ps1 -RecordDigest` records.
+The `jar` tasks set `preserveFileTimestamps = false` and `reproducibleFileOrder = true`, so the same tree really does
+produce the same bytes: `tools/check-reproducible.ps1` builds twice and compares the SHA-256, and CI runs it on every
+push to a line branch. The SHA-256 of the released jar can therefore be reproduced locally.

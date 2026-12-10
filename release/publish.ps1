@@ -74,6 +74,21 @@ New-Item -ItemType Directory -Force $tmp | Out-Null
 # 构建自身有缺陷、默认不推荐发布的 MC 版本;26.x 这一线没有这样的版本,所以是空表(要临时跳过某版就加进来)
 $unsupported = @()
 
+function Update-NotesDigest([string]$notesPath, [string]$jarName, [long]$bytes, [string]$sha) {
+	# Keeps the size/SHA row in release/notes/mc<mc>.md in step with the jar that is about to be uploaded: the
+	# row is what DOWNLOAD_INTEGRITY.md and the release page tell users to check, so it cannot be maintained by hand.
+	$text = [IO.File]::ReadAllText($notesPath, [Text.Encoding]::UTF8)
+	$pattern = '(?m)^\| `' + [regex]::Escape($jarName) + '` \|[^\r\n]*'
+	$row = '| `' + $jarName + '` | `' + $bytes + '` | `' + $sha + '` |'
+	if ($text -notmatch $pattern) {
+		Write-Warning "release notes have no row for $jarName; add one like: $row"
+		return
+	}
+	# MatchEvaluator, not a replacement string: a replacement string would read the `$` in `$sha` as a group reference.
+	$text = [regex]::Replace($text, $pattern, { param($m) $row })
+	[IO.File]::WriteAllText($notesPath, $text, (New-Object Text.UTF8Encoding($false)))
+}
+
 foreach ($mc in $versions) {
 	$modVersion = if ($modVersions.ContainsKey($mc)) { $modVersions[$mc] } else { $defaultModVersion }
 
@@ -93,8 +108,46 @@ $jar = Join-Path $root "dist\$artifact-$modVersion+mc$mc.jar"
 	# single-project layout and is kept as history only.
 	$tagTarget = if ($modTagTargets.ContainsKey($mc)) { $modTagTargets[$mc] } else { $defaultTagTarget }
 
-	if (-not (Test-Path $jar)) { Write-Warning "跳过 $mc :没有 $jar"; continue }
-	if (-not (Test-Path $notes)) { Write-Warning "跳过 $mc :没有 $notes"; continue }
+	# Preflight: refuse to publish an artifact whose notes, version string or tag do not line up. A release that
+	# goes out with a stale notes row or from the wrong commit cannot be corrected without deleting the tag.
+	$artifactVersion = "$modVersion+mc$mc"
+	$expectedJarName = "$artifact-$artifactVersion.jar"
+
+	if (-not (Test-Path $notes)) { throw "missing release notes: $notes (expected release/notes/mc<mc>.md)" }
+	if (-not (Test-Path $jar)) {
+		if ($DryRun) { Write-Warning "would publish $mc, but the jar is not built: $jar"; continue }
+		throw "missing artifact: $jar (build it first: .\gradlew build)"
+	}
+	if ((Split-Path $jar -Leaf) -ne $expectedJarName) { throw "artifact name $((Split-Path $jar -Leaf)) does not match $expectedJarName" }
+
+	# The version inside the jar is what the mod list shows; it has to be the version this release claims.
+	Add-Type -AssemblyName System.IO.Compression.FileSystem | Out-Null
+	$zip = [IO.Compression.ZipFile]::OpenRead($jar)
+	try {
+		$entry = $zip.GetEntry('fabric.mod.json')
+		if (-not $entry) { throw "fabric.mod.json is not in $jar" }
+		$reader = New-Object IO.StreamReader($entry.Open())
+		try { $modJson = ($reader.ReadToEnd() | ConvertFrom-Json) } finally { $reader.Dispose() }
+	}
+	finally { $zip.Dispose() }
+	if ($modJson.version -ne $artifactVersion) { throw "the jar says version $($modJson.version) but this release is $artifactVersion" }
+
+	# An existing tag has to point at the commit being released, otherwise the release attaches to the wrong tree.
+	$existing = (& git -C $root rev-parse --verify --quiet "refs/tags/$tag" 2>$null)
+	if ($existing) {
+		$head = (& git -C $root rev-parse HEAD 2>$null).Trim()
+		if ($existing.Trim() -ne $head) {
+			$msg = "tag $tag already exists at $($existing.Trim()), HEAD is $head"
+			if ($DryRun) { Write-Warning "$msg (fine for a dry run; a real publish would refuse this)" }
+			else { throw "$msg; move or delete it first" }
+		}
+	}
+
+	$size = (Get-Item $jar).Length
+	$sha = (Get-FileHash $jar -Algorithm SHA256).Hash.ToLower()
+	if ($DryRun) { Write-Host "  [notes]      would record $size B / $sha for $expectedJarName" }
+	else { Update-NotesDigest $notes $expectedJarName $size $sha; Write-Host "  [notes]      recorded $size B / $sha" }
+
 	if ($unsupported -contains $mc) { Write-Warning "$mc 属于不推荐的版本(OptiFine 构建自身缺陷),仍会按你指定的版本号发布" }
 
 	Write-Host "=== $title ==="
@@ -119,8 +172,22 @@ return $command
 	$gh = "gh release create `"$tag`" `"$jar`" --title `"$title`" --notes-file `"$notes`" --target `"$tagTarget`""
 	if ($DryRun) { Write-Host "  [github]     $gh" }
 	else {
-		git push origin $tagTarget
+		git -C $root push origin $tagTarget
 		Invoke-Expression $gh
+		$verifyDir = Join-Path $tmp ("verify-" + $tag)
+		if (Test-Path $verifyDir) { Remove-Item $verifyDir -Recurse -Force }
+		New-Item -ItemType Directory $verifyDir -Force | Out-Null
+		& gh release download $tag --pattern $expectedJarName --dir $verifyDir
+		$downloaded = Join-Path $verifyDir $expectedJarName
+		if (-not (Test-Path $downloaded)) { throw "the uploaded asset $expectedJarName could not be downloaded back" }
+		$gotSize = (Get-Item $downloaded).Length
+		$gotSha = (Get-FileHash $downloaded -Algorithm SHA256).Hash.ToLower()
+		if ($gotSize -ne $size -or $gotSha -ne $sha) {
+			throw "the uploaded asset does not match: downloaded $gotSize B / $gotSha, expected $size B / $sha"
+		}
+		Write-Host "  [github]     verified upload: $gotSize B / $gotSha"
+		Remove-Item $verifyDir -Recurse -Force
+
 	}
 
 	#Modrinth
@@ -169,3 +236,4 @@ return $command
 Write-Host ""
 Write-Host "完成。逐版备注在 release\notes\,元数据留档在 release\tmp\。"
 if ($DryRun) { Write-Host "这是 -DryRun:刚才什么都没发。" }
+

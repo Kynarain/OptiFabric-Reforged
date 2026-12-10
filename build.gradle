@@ -123,6 +123,14 @@ jar {
         rename { "${it}_${project.archives_base_name}" }
     }
 }
+// Reproducible archives: by default Gradle stamps the jar entries with the build time and keeps the file order it
+// happened to see, so two builds of the same commit differ in bytes and a download can only be checked by size. With
+// these two switches the same source produces the same jar, which tools/check-reproducible.ps1 (and the CI job that
+// runs it) verifies by building twice and comparing the SHA-256.
+tasks.withType(org.gradle.api.tasks.bundling.Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
 
 tasks.named("build") {
     doFirst {
