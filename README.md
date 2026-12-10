@@ -17,7 +17,9 @@ Load **OptiFine** under **Fabric Loader**: put OptiFine's jar next to this mod a
 
 This is the **26.x line** and covers **Minecraft 26.3** (current), **Minecraft 26.2** and **Minecraft 26.1.2**. The 1.21.x line (Minecraft 1.21 – 1.21.11) lives on the [`1.21.x` branch](../../tree/1.21.x) and is developed separately; jars from different lines are **not interchangeable**.
 
-**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.9`
+**Author:** kynarain · upstream: Modmuss50, Chocohead · **License:** MPL-2.0 · **Current version:** `2.3.9`
+
+> **Branch scope:** this branch pins Minecraft **26.1.2** (build target, release config and tags). The multi-version source of this line is the `26.x` branch.
 
 > **Branches:** this line lives on `26.x`; there is also one pinned branch per Minecraft version — see [`BRANCHES.md`](BRANCHES.md).
 
