@@ -2,8 +2,22 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.6`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.7`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.3.7+mc26.3 — 26.3 的推荐构建换成 `K3 pre7`
+
+**一句话:** OptiFine `K3 pre7` 是 `pre6` 的维护版:兼容 AtlasViewer、修 mipmap、修 `centerDepthSmooth`,26.3 的推荐构建跟着换。
+
+**版本号**:patch(`2.3.6` → `2.3.7`)。
+
+- 支持表 26.3 行 → `HD_U_K3 pre7` / `preview_OptiFine_26.3_HD_U_K3_pre7.jar`
+  (8,096,146 B,sha256 `20c2285b7fc18ceb6a6caee9b0ec1cea9a8ec68138b7448b20a32e0b3611e7bb`),note 仍为空(光影自 `pre6` 起正常);
+- `pre7` 的 changelog(官网标注 09.12.2026):`fixed compatibility with AtlasViewer (#8198)`、**`fixed mipmaps (#8167)`**、
+  **`fixed shaders centerDepthSmooth (#8177)`**,其余沿用 `pre6`;`compatible with NeoForge #119`;仍然**没有 `not working` 行**;
+- **实测(2026-12-10,pre7 + 本版)**:`Prepared 585 patched classes (0 skipped, 0 failed)`(比 `pre6` 的 581 多 4 个类),
+  进世界(`Time elapsed: 1042 ms`)、`[Shaders] Loaded shaderpack: ComplementaryReimagined_r5.9.1.zip`、画面正常、连续 90 秒无崩溃;
+  截图:`I:\mods\OptiFabric-workspace\pre7-world.png`。
 
 ## 2.3.6+mc26.3 — 26.3 的推荐构建换成 `K3 pre6`,**光影在 26.3 上真的能用了**
 
