@@ -17,7 +17,7 @@
 
 本分支是 **26.x 线**,对应 **Minecraft 26.3**(当前)、**Minecraft 26.2** 与 **Minecraft 26.1.2**。1.21.x 线(Minecraft 1.21 – 1.21.11)在 [`1.21.x` 分支](../../tree/1.21.x)上独立开发,不同线的 jar **不能互相替代**。
 
-**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.3.8`
+**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `2.3.9`
 
 > **分支:**本线在 `26.x`;另外每个 Minecraft 版本都有一个固定的分支,见 [`BRANCHES.md`](BRANCHES.md)。
 
@@ -37,7 +37,7 @@
 
 | Minecraft | jar | OptiFine 构建 | Java | 状态 |
 |---|---|---|---|---|
-| 26.3 | `OptiFabric-Reforged-2.3.8+mc26.3.jar` | `preview_OptiFine_26.3_HD_U_K3_pre8.jar` | 25 | ✅ 已实机验证(**2026-12-10:`K3 pre6` + 2.3.6,补丁 581 个类、进世界、Complementary r5.9.1 加载且渲染正常、无崩溃报告**;更早:`pre5` 能加载但画面坏 2026-12-09、`pre3` 进世界 2026-12-07。AA 16x 在 Smooth FPS 开着时仍会闪;开光影时必须关抗锯齿) |
+| 26.3 | `OptiFabric-Reforged-2.3.9+mc26.3.jar` | `OptiFine_26.3_HD_U_K3.jar` | 25 | ✅ 已实机验证(**2026-12-10:`K3 pre6` + 2.3.6,补丁 581 个类、进世界、Complementary r5.9.1 加载且渲染正常、无崩溃报告**;更早:`pre5` 能加载但画面坏 2026-12-09、`pre3` 进世界 2026-12-07。AA 16x 在 Smooth FPS 开着时仍会闪;开光影时必须关抗锯齿) |
 | 26.2 | `OptiFabric-Reforged-2.2.13+mc26.2.jar` | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | 25 | ✅ 已在 **K2_pre4** 上实机验证(2026-10-17,一个存档、约 17 秒,**不能用光影**,见下) |
 | 26.1.2 | `OptiFabric-Reforged-2.2.11+mc26.1.2.jar` | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | 25 | ✅ 已实机验证 |
 
@@ -49,7 +49,7 @@
 
 | OptiFabric version | Minecraft version | Recommended OptiFine build | Build kind | SHA-256 | Bytes |
 |---|---|---|---|---|---|
-| `2.3.8+mc26.3` | 26.3 | `preview_OptiFine_26.3_HD_U_K3_pre8.jar` | preview (no final exists) | `EFCABEE6` | 8096916 |
+| `2.3.9+mc26.3` | 26.3 | `OptiFine_26.3_HD_U_K3.jar` | 正式版 | `95D41C19` | 8097078 |
 | `2.2.13+mc26.2` | 26.2 | `preview_OptiFine_26.2_HD_U_K2_pre5.jar` | preview (no final exists) | `DB8DDFDC` | 7849368 |
 | `2.2.11+mc26.1.2` | 26.1.2 | `preview_OptiFine_26.1.2_HD_U_K1_pre2.jar` | preview (no final exists) | `F8EB9026` | 7797229 |
 
@@ -59,7 +59,7 @@
 
 在 **26.2** 上,在 OptiFine 里选择光影包**没有任何效果**:游戏照常不带光影渲染。它**不是崩溃**,也不是本模组造成的 —— 是那个 OptiFine 构建在这个 Minecraft 版本上不加载光影包。自 **2.2.7** 起,模组一旦看到装的是那个构建,就会在同一个标题界面对话框里直接说明。**26.1.2 不受影响。**
 
-**26.3 的光影从 `K3 pre6`(09.12.2026)起恢复,`pre7` 继续保持:**它的 changelog 修了 `shaders terrain with render regions`(#8193)与 `shader quality setting`(#8195)。2026-12-10 用 Complementary r5.9.1 + 本版实测:包能加载(`[Shaders] Loaded shaderpack: …`),世界渲染正常 —— 没有方块缺失/透明,无崩溃报告,`Prepared 581 patched classes`。从 `pre6` 起 changelog 里就**没有 `not working` 行**了;`pre7` 又加了 `fixed compatibility with AtlasViewer (#8198)`、`fixed mipmaps (#8167)`、`fixed shaders centerDepthSmooth (#8177)`;`pre8`(10.12.2026)再加 `fixed compatibility with Architectury` 与 `fixed crash in SkyRenderer`。2026-12-11 用 `pre8` 复测:`Prepared 585 patched classes (0 skipped, 0 failed)`,进世界、光影加载、无崩溃报告。开光影时抗锯齿仍需**关闭**,AA 16x / Smooth FPS 的闪烁问题见下方已知问题。2026-12-09 共试了 5 个包:**BSL v8.2.04**、**Complementary r5.9.1** 能加载但渲染是坏的;**Chocapic13 V9.1 Extreme**、**photon v1.2a**、**Sildur's Vibrant v2.01 Extreme** 直接被拒(`No shaderpack loaded`)——说明是 26.3 的整条光影路径的问题,不是单个包。另外 26.3 上**开抗锯齿或各向异性过滤都会整屏高频闪烁**(两项都关即正常),见下面的已知问题。
+**26.3 的光影从 `K3 pre6`(09.12.2026)起恢复,正式版 `K3`(10.12.2026)是这条线现在推荐的构建:**它的 changelog 修了 `shaders terrain with render regions`(#8193)与 `shader quality setting`(#8195)。2026-12-10 用 Complementary r5.9.1 + 本版实测:包能加载(`[Shaders] Loaded shaderpack: …`),世界渲染正常 —— 没有方块缺失/透明,无崩溃报告,`Prepared 581 patched classes`。从 `pre6` 起 changelog 里就**没有 `not working` 行**了;`pre7` 又加了 `fixed compatibility with AtlasViewer (#8198)`、`fixed mipmaps (#8167)`、`fixed shaders centerDepthSmooth (#8177)`;正式版 `K3` 在 `pre8` 之上又修了 `fixed crash in emissive textures (#8203)` 与 `fixed better snow with shaders (#8202)`。2026-12-11 用 `K3` 实测:`Prepared 585 patched classes (0 skipped, 0 failed)`,进世界、光影加载、无崩溃报告。开光影时抗锯齿仍需**关闭**,AA 16x / Smooth FPS 的闪烁问题见下方已知问题。2026-12-09 共试了 5 个包:**BSL v8.2.04**、**Complementary r5.9.1** 能加载但渲染是坏的;**Chocapic13 V9.1 Extreme**、**photon v1.2a**、**Sildur's Vibrant v2.01 Extreme** 直接被拒(`No shaderpack loaded`)——说明是 26.3 的整条光影路径的问题,不是单个包。另外 26.3 上**开抗锯齿或各向异性过滤都会整屏高频闪烁**(两项都关即正常),见下面的已知问题。
 
 | | |
 |---|---|
