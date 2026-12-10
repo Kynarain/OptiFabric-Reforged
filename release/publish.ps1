@@ -54,7 +54,7 @@ $modArtifacts = @{}
 $defaultModName = "OptiFabric Reforged"
 $modNames = @{}
 # 本仓库的开发与发布分支:1.21.x 的修复开发与 tag 都在 1.21.x 分支上(见 docs\PUBLISHING.md)。
-$defaultTagTarget = "1.21.x"
+$defaultTagTarget = "1.21.7"
 $modTagTargets = @{}
 
 if ($Version -ne "all") {
