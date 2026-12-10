@@ -44,3 +44,26 @@ without fighting over one tag.
 ## CI
 
 The checks workflow runs its gates on **pushes to the line branches only** (26.x, 1.21.x). A pinned branch is a build snapshot: its content is verified locally (see the build results in the release notes) and pushing to it does not spend CI minutes on the line's whole version matrix.
+
+## Building a branch
+
+| Branch | JDK | Command | Artifact |
+|---|---|---|---|
+| `26.x` | 25 or newer (verified with 27) | `./gradlew build` | `OptiFabric-Reforged-2.3.7+mc26.3.jar` |
+| `26.3`, `26.2`, `26.1.2` | 25 or newer (verified with 27) | `./gradlew build` | `OptiFabric-Reforged-<version>+mc<mc>.jar` |
+
+`gradle.properties` already carries the target, so nothing else has to be passed. The first build downloads Minecraft,
+Fabric Loader and the mod's dependencies through Loom (network); after that `./gradlew build --offline` works. The jar
+lands in `build/libs/`.
+
+**Verified from a clean clone on 2026-12-10** (`git clone --depth 1 -b <branch>` into an empty directory, then
+`gradlew build`, JDK 27 with `options.release = 25`):
+
+| Branch | Result |
+|---|---|
+| `26.3` | `OptiFabric-Reforged-2.3.7+mc26.3.jar`, 190,289 B |
+| `26.2` | `OptiFabric-Reforged-2.2.13+mc26.2.jar`, 190,288 B |
+| `26.1.2` | `OptiFabric-Reforged-2.2.13+mc26.1.2.jar`, 190,291 B |
+
+Byte-for-byte identity is not promised - Gradle writes timestamps into the jar - but the version string, class set and
+size are stable, which is what `release/version.ps1 -RecordDigest` records.
