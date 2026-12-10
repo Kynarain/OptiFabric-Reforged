@@ -192,3 +192,14 @@ type release\tmp\modrinth-1.21.11.json                                          
 
 - **文档编码**(改过 `.md` / `.ps1` 之后抽查):`.md` / `.java` = UTF-8 **无 BOM** + CRLF;
   `.ps1` = UTF-8 **带 BOM** + CRLF。`.ps1` 丢了 BOM 会被 Windows PowerShell 当 ANSI 读、脚本直接加载失败。
+
+## 发布脚本的自检(2026-12-10 起)
+
+`release/publish.ps1` 在真正发布前会做这些检查，任何一条不满足就**拒绝发布**（`-DryRun` 只警告，方便先看元数据）：
+
+1. `release/notes/mc<mc>.md` 必须存在 —— 缺了就报错，不会再像以前那样 `Write-Warning` 后跳过；
+2. `dist/<artifact>-<version>+mc<mc>.jar` 必须存在，且文件名与 `artifact` / 版本字符串完全一致；
+3. 打开 jar 读 `fabric.mod.json`，其中的 `version` 必须等于 `"<version>+mc<mc>"`；
+4. 如果 `v<version>` 已经存在，它的目标提交必须就是当前的 `HEAD`（否则 tag 会指向错误的代码树）；
+5. 发布前把 **字节数与 SHA-256 写回 `release/notes/mc<mc>.md` 的表格行**（`Update-NotesDigest`），不再手抄；
+6. 上传成功后用 `gh release download` 把资产**下回来**，比对大小与 SHA-256，不一致就报错。

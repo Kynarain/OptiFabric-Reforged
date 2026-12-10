@@ -1,0 +1,90 @@
+name: Bug report
+description: The game crashes, refuses to start, or renders wrongly with OptiFabric installed.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The fields below are the ones the README asks for in its Support section - without
+        them a crash with OptiFine usually cannot be reproduced, because the OptiFine build, the loader version and
+        the log all decide whether the patch even runs.
+  - type: input
+    id: mc
+    attributes:
+      label: Minecraft version
+      description: From the launcher profile or the crash report header.
+      placeholder: "26.3"
+    validations:
+      required: true
+  - type: input
+    id: optifabric
+    attributes:
+      label: OptiFabric-Reforged version
+      description: Exact file name from mods/, including the +mc suffix.
+      placeholder: "OptiFabric-Reforged-2.3.7+mc26.3.jar"
+    validations:
+      required: true
+  - type: input
+    id: optifine
+    attributes:
+      label: OptiFine build
+      description: Exact file name of the OptiFine jar in mods/.
+      placeholder: "preview_OptiFine_26.3_HD_U_K3_pre7.jar"
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Fabric Loader version
+      description: Shown by the launcher profile or the "Loading N mods" line.
+      placeholder: "0.19.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Which branch's build is this?
+      description: The branch the jar came from (Releases are tagged with it).
+      options:
+        - "26.x (26.3)"
+        - "26.x (26.2)"
+        - "26.x (26.1.2)"
+        - "1.21.x (that pinned version's branch)"
+        - "1.20.6 / main"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "For example: fresh instance, put these two jars in mods/, launch, enter a world, open the shader menu."
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: |
+        Paste the whole latest.log or crash report, or attach the files. If the game does not start at all, the
+        first 100 lines of latest.log are the useful part.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: The OptiFine jar is a Preview build for the same Minecraft version (not an installer from another version).
+          required: true
+        - label: I looked at the README's known issues for my Minecraft version.
+          required: true

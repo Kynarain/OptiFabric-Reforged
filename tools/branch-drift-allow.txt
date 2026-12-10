@@ -1,0 +1,21 @@
+# Files under src/ and tools/ that are allowed to differ between the `26.x` and `1.21.x` lines, one path per
+# line. `tools/check-branch-drift.ps1` fails when a shared file differs without an entry here, and also when an
+# entry here no longer differs (a stale entry would hide the next real drift).
+#
+# The reason each one differs: these files name Minecraft / OptiFine classes, method descriptors or versions that
+# exist only on one line, or carry line-specific release tables. The patcher algorithms themselves (everything
+# that is not listed) are shared, which is what the check protects.
+
+src/main/java/kynarain/cn/optifabric/mixin/CrashReportMixin.java        mixin targets differ (26.x official names vs 1.21.x intermediary)
+src/main/java/kynarain/cn/optifabric/mixin/MixinTitleScreen.java        mixin targets differ (GUI signatures changed between the releases)
+src/main/java/kynarain/cn/optifabric/mod/MixinClassMetadata.java        class/method names come from the line's mappings
+src/main/java/kynarain/cn/optifabric/mod/OptifabricError.java           message text differs where versions/limits are named
+src/main/java/kynarain/cn/optifabric/mod/OptifineInjector.java          mapping-dependent injection targets
+src/main/java/kynarain/cn/optifabric/mod/OptifineJarFixer.java          OptiFine class layout and versions differ per line
+src/main/java/kynarain/cn/optifabric/mod/OptifinePrompt.java            notice kinds differ (26.x has shader caveats the 1.21.x line does not)
+src/main/java/kynarain/cn/optifabric/mod/OptifineSetup.java             patched-class cache format and line-specific setup steps
+src/main/java/kynarain/cn/optifabric/mod/OptifineSupport.java           the support table is per line by definition
+src/main/java/kynarain/cn/optifabric/mod/RendererApiFallback.java       Fabric renderer API versions differ
+src/main/java/kynarain/cn/optifabric/patcher/fixes/AddInterfaceFix.java interface targets named with the line's mappings
+src/main/java/kynarain/cn/optifabric/patcher/fixes/ClassFixer.java       fixer factory lists the line's fixes
+src/main/java/kynarain/cn/optifabric/patcher/fixes/OptifineFixer.java    every registered fix names a line-specific class or descriptor

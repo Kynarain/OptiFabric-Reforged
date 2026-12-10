@@ -1,0 +1,11 @@
+﻿blank_issues_enabled: false
+contact_links:
+  - name: OptiFabric-Reforged releases
+    url: https://github.com/Kynarain/OptiFabric-Reforged/releases
+    about: Download the build that matches your Minecraft version and read its notes first.
+  - name: Install and troubleshooting (README)
+    url: https://github.com/Kynarain/OptiFabric-Reforged/blob/26.x/README.md
+    about: Installation, the required OptiFine build, and the known issues per Minecraft version.
+  - name: OptiFine builds
+    url: https://optifine.net/downloads
+    about: The only place OptiFine itself comes from; this project never redistributes it.

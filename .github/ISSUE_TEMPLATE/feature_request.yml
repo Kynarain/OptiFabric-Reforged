@@ -1,0 +1,39 @@
+name: Feature request
+description: Something the mod should do, or a compatibility problem that needs a fix rather than a crash report.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep it about what the mod does between OptiFine and Fabric. OptiFine's own missing features (shaders on
+        26.2, a final build instead of previews, CEM coverage) are not this mod's to add, and the README says so.
+  - type: dropdown
+    id: line
+    attributes:
+      label: Which line is this for?
+      options:
+        - "26.x (26.3 / 26.2 / 26.1.2)"
+        - "1.21.x (1.21 - 1.21.11)"
+        - "1.20.6"
+        - "All of them"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: The situation you hit, not only the change you want.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should happen instead
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you tried
+      description: Other builds, other versions, or a workaround that half works.

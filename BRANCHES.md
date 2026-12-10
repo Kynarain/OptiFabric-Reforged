@@ -49,5 +49,6 @@ after that `./gradlew build --offline` works. The jar lands in `build/libs/`.
 | `1.21.10` | `OptiFabric-2.2.16+mc1.21.10.jar` | 920,094 |
 | `1.21.11` | `OptiFabric-2.2.16+mc1.21.11.jar` | 937,637 |
 
-Byte-for-byte identity is not promised - Gradle writes timestamps into the jar - but the version string, class set and
-size are stable, which is what `release/version.ps1 -RecordDigest` records.
+The `jar` tasks set `preserveFileTimestamps = false` and `reproducibleFileOrder = true`, so the same tree really does
+produce the same bytes: `tools/check-reproducible.ps1` builds twice and compares the SHA-256, and CI runs it on every
+push to a line branch. The SHA-256 of the released jar can therefore be reproduced locally.
