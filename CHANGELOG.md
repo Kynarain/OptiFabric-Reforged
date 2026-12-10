@@ -2,8 +2,22 @@
 
 > 本文件按时间倒序,收录本仓库**两条线**的各版本:本分支的 **26.x**(`2.2.5+mc26.2`、`2.2.4+mc26.2`、`2.2.2+mc26.2`、
 > `2.2.1+mc26.2`、`2.2.0+mc26.2`、`2.1.1+mc26.2`、`2.1.0+mc26.2`、`2.0.0+mc26.1.2`、`1.2.0+mc26.1.2`)与 **1.21.x**(`1.1.0` – `1.1.2`,十个 MC
-> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.7`)、
+> 版本)。1.21.x 那条线在自己的分支上,它的条目按当时的样子保留,属于历史记录。26.x 现在覆盖 **26.3**(当前,`2.3.8`)、
 > **26.2**(冻结在 `2.2.13`)与 **26.1.2**(冻结在 `2.2.13`),所以这一线也有了"逐 MC 版本的版本号"。
+
+## 2.3.8+mc26.3 — 26.3 的推荐构建换成 `K3 pre8`
+
+**一句话:** `pre8` 是 `pre7` 的维护版:修 Architectury 兼容、修 `SkyRenderer` 崩溃;光影继续正常。
+
+**版本号**:patch(`2.3.7` → `2.3.8`)。
+
+- 支持表 26.3 行 → `HD_U_K3 pre8` / `preview_OptiFine_26.3_HD_U_K3_pre8.jar`
+  (8,096,916 B,sha256 `efcabee687cc3be0b431bd875e5b0f5bfabad6e223f73e8981f26ada49407a9f`),note 仍为空;
+- `pre8` 的 changelog(10.12.2026):`fixed compatibility with Architectury`、**`fixed crash in SkyRenderer`**,
+  其余沿用 `pre7`/`pre6`;`compatible with NeoForge #119`;仍然**没有 `not working` 行**;
+- **实测(2026-12-11,pre8 + 本版)**:`Prepared 585 patched classes (0 skipped, 0 failed)`、进世界
+  (`Time elapsed: 1103 ms`)、`[Shaders] Loaded shaderpack: ComplementaryReimagined_r5.9.1.zip`、连续 90 秒无崩溃;
+  截图:`I:\mods\OptiFabric-workspace\pre8-world.png`。
 
 ## 2.3.7+mc26.3 — 26.3 的推荐构建换成 `K3 pre7`
 
