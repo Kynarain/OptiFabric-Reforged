@@ -1,6 +1,10 @@
 # Not yet in a released jar
 
-Nothing: everything listed here before was released as 1.1.7-reforged+mc1.20.6.
+Nothing: everything listed here before was released as 1.1.10-reforged+mc1.20.6.
+
+## New in this version
+
+- The minimum Fabric Loader is now 0.17.2 instead of 0.19.3 (0.17.2 has getRawGameVersion() and MappingReader.read(), which the patch pipeline uses; 0.19.3 and 0.19.5 keep working, verified in game on 0.17.2 and 0.19.5).
 
 ## The OptiFine download can no longer hang forever (all twelve branches with a downloader)
 

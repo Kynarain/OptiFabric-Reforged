@@ -1,5 +1,15 @@
 # 更新日志
 
+## 1.1.10-reforged+mc1.20.6
+
+**最低 Fabric Loader 要求从 0.19.3 降到 0.17.2。** 本版只改 `fabric.mod.json` 的 `fabricloader` 依赖(`>=0.17.2`)与
+`gradle.properties` 的 `loader_version`,补丁代码没有改动:`FabricLoader.getRawGameVersion()` 与
+`MappingReader.read(Reader, MappingVisitor)` 是本模组用到的、在 0.16.14 上不存在的仅有两个 API,0.17.x 起都已具备
+(其余内部 API 与 0.19.x 一致)。
+
+实测(2026-12-23,MC 1.20.6 / JDK 21 / Fabric API 0.100.8+1.20.6 / OptiFine `preview_OptiFine_1.20.6_HD_U_J1_pre18.jar`):
+- Fabric Loader **0.17.2**:`Prepared 425 patched classes (1 skipped, 0 failed)`,到标题界面;
+- Fabric Loader **0.19.5**:同样通过(回归)。
 ## 1.1.9-reforged+mc1.20.6
 
 这是 `optifabric_reforged`(1.20.6 的**替代产物**)的新版本。**相对 1.1.8 只改下载器的错误信息与资源处理**:

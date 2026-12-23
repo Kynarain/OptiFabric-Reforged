@@ -6,7 +6,7 @@
 
 本分支是 **1.20.6 线**的 `wip/1.20.6-reforged`,发布的是**替代产物** `OptiFabric-Reforged-<版本>-reforged+mc1.20.6.jar`(mod id `optifabric_reforged`)。同一仓库里 1.20.6 的**已发布主线产物**(mod id `optifabric`,`main` 分支)、以及更新的 1.21.x / 26.x 线都在各自的分支上;各线的 jar **不能互相替代**。
 
-**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `1.1.9-reforged`
+**作者:** kynarain · 上游:Modmuss50、Chocohead · **许可:** MPL-2.0 · **当前版本:** `1.1.10-reforged`
 
 
 
@@ -14,10 +14,10 @@
 
 | Minecraft | 产物 | OptiFine 构建 | Java |
 |---|---|---|---|
-| 1.20.6 | `OptiFabric-Reforged-1.1.6-reforged+mc1.20.6.jar`(**本分支**) | `preview_OptiFine_1.20.6_HD_U_J1_pre18.jar` | 21 |
+| 1.20.6 | `OptiFabric-Reforged-1.1.10-reforged+mc1.20.6.jar`(**本分支**) | `preview_OptiFine_1.20.6_HD_U_J1_pre18.jar` | 21 |
 | 1.20.6 | `OptiFabric-1.1.3+mc1.20.6.jar`(`main` 分支的已发布主线产物) | 同上 | 21 |
 
-- 本分支产物 mod id 是 `optifabric_reforged`,仅客户端,要求 **Fabric Loader ≥ 0.19.3**。
+- 本分支产物 mod id 是 `optifabric_reforged`,仅客户端,要求 **Fabric Loader ≥ 0.17.2**。
 - **两个 1.20.6 产物只能装一个**:对加载器来说它们是两个模组,加载器不会替你拦住。替代产物的用途是绕开「别的模组在元数据里拒绝 `optifabric`」——
   1.20.6 上就是 **c2me**。适用场景、代价与实测见 [`docs/REFORGED_BUILD.md`](docs/REFORGED_BUILD.md)。
 - 一个 jar 只对应一个版本:jar 里打包着该版本的 `official → intermediary` 映射表(混淆名每版不同,用错版本会把 OptiFine 重映射坏),`fabric.mod.json` 里的 `minecraft` 依赖也精确到该版本。
@@ -30,7 +30,7 @@
 
 | OptiFabric 版本 | Minecraft 版本 | 需要的 OptiFine 构建 | SHA-256 | Bytes |
 |---|---|---|---|---|
-| `1.1.9-reforged+mc1.20.6` | 1.20.6 | `preview_OptiFine_1.20.6_HD_U_J1_pre18.jar` | `451B8AC7` / `8721C3B1` | 7330328 / 6827483 |
+| `1.1.10-reforged+mc1.20.6` | 1.20.6 | `preview_OptiFine_1.20.6_HD_U_J1_pre18.jar` | `451B8AC7` / `8721C3B1` | 7330328 / 6827483 |
 
 **SHA-256** 列是文件哈希的前 8 位,**字节** 列是它的精确大小 —— 放进 `mods/` 之前先拿你下载的那份对一下。有两行写了**两个**用 `/` 分开的哈希:那是 OptiFine **用同一个文件名重传过、内容不同**的构建,本模组**两个都接受**。
 
@@ -70,7 +70,7 @@
 .\gradlew build
 ```
 
-产物为 `build/libs/OptiFabric-Reforged-1.1.6-reforged+mc1.20.6.jar`。
+产物为 `build/libs/OptiFabric-Reforged-1.1.10-reforged+mc1.20.6.jar`。
 
 开发环境不受支持:`gradlew runClient` 会被明确拒绝,因为开发环境的命名空间是 `named`,需要额外的 contextual mapping 层。
 
