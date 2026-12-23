@@ -40,7 +40,7 @@ At the earliest point of startup (the loader's `preLaunch`), OptiFabric will:
 
 ### Installation
 
-1. Install a 1.20.6 client with **Fabric Loader 0.19.3 or newer**.
+1. Install a 1.20.6 client with **Fabric Loader 0.17.2 or newer**.
 2. Put **OptiFabric** and **your own OptiFine 1.20.6 jar** into `.minecraft/mods/`.
 
 <!-- launcher-independent install: the launcher may only offer OptiFine OR Fabric, so OptiFabric cannot
@@ -96,7 +96,7 @@ Fabric API can be loaded alongside (this port is adapted for it specifically).
 | | |
 |---|---|
 | Minecraft | 1.20.6 |
-| Fabric Loader | 0.19.3 or newer |
+| Fabric Loader | 0.17.2 or newer |
 | Java | 21+ (tested on Java 25) |
 | Side | client |
 | Optional | Fabric API (supported) |
@@ -183,7 +183,7 @@ OptiFine 是为原版(以及 Forge)编写的:它的补丁针对**官方混淆名
 
 ### 安装
 
-1. 用 **Fabric Loader 0.19.3 或更高**安装一个 1.20.6 客户端。
+1. 用 **Fabric Loader 0.17.2 或更高**安装一个 1.20.6 客户端。
 2. 把 **OptiFabric** 和**你自备的 OptiFine 1.20.6 jar** 一起放进 `.minecraft/mods/`。
 
 <!-- launcher-independent install: the launcher may only offer OptiFine OR Fabric, so OptiFabric cannot
@@ -227,7 +227,7 @@ Fabric API 可以一起加载(本模组专门针对它做过适配)。
 | 项目 | 要求 |
 |---|---|
 | Minecraft | 1.20.6 |
-| Fabric Loader | 0.19.3 或更高 |
+| Fabric Loader | 0.17.2 或更高 |
 | Java | 21 及以上(实测运行于 Java 25) |
 | 环境 | 客户端 |
 | 可选 | Fabric API(已适配,可同时加载) |

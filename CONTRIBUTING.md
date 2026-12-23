@@ -13,7 +13,7 @@
 |---|---|
 | JDK | **21**(`build.gradle` 里 `targetJavaVersion = 21`) |
 | Gradle | 用仓库自带的 `gradlew` / `gradlew.bat`,版本由 `gradle/wrapper` 固定,不要另装 |
-| Fabric Loader | 依赖 `0.19.3`(`gradle.properties` 的 `loader_version`) |
+| Fabric Loader | 依赖 `0.17.2`(`gradle.properties` 的 `loader_version`) |
 | 游戏本体 / OptiFine | 仓库里**不放**。离线校验需要自己准备(见第三节) |
 
 仓库根目录**就是**那个 Gradle 项目。这一线**没有 `-Pmc`**:`gradle.properties` 里的
